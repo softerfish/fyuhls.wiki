@@ -11,8 +11,11 @@
 ### Storage and delivery
 
 - [Storage Nodes](Storage-Nodes)
+- [Local Storage](Local-Storage)
 - [Wasabi Setup](Wasabi-Setup)
+- [Cloudflare R2 Setup](Cloudflare-R2-Setup)
 - [Backblaze B2 Setup](Backblaze-B2-Setup)
+- [S3 Compatible Setup](S3-Compatible-Setup)
 - [Nginx Setup](Nginx-Setup)
 - [Uploads and Downloads](Uploads-and-Downloads)
 
