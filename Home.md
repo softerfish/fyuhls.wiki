@@ -21,22 +21,27 @@ Use it when you need:
 7. [Backblaze B2 Setup](Backblaze-B2-Setup)
 8. [S3 Compatible Setup](S3-Compatible-Setup)
 9. [Uploads and Downloads](Uploads-and-Downloads)
-10. [System Status and Diagnostics](System-Status-and-Diagnostics)
-11. [Email and SMTP](Email-and-SMTP)
-12. [Packages](Packages)
-13. [Nginx Setup](Nginx-Setup)
-14. [Cloudflare Setup](Cloudflare-Setup)
-15. [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
-16. [ProxyCheck Setup](ProxyCheck-Setup)
-17. [Rewards and Withdrawals](Rewards-and-Withdrawals)
-18. [Rewards Fraud](Rewards-Fraud)
-19. [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
-20. [Requests and Compliance](Requests-and-Compliance)
-21. [Two-Factor Auth](Two-Factor-Auth)
-22. [Public API](Public-API)
-23. [Plugin Development](Plugin-Development)
-24. [Theme Overrides and Branding](Theme-Overrides-and-Branding)
-25. [Demo Mode and Demo Admin](Demo-Mode-and-Demo-Admin)
+10. [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+11. [File Manager Guide](File-Manager-Guide)
+12. [Admin Dashboard Guide](Admin-Dashboard-Guide)
+13. [Cron and Heartbeat](Cron-and-Heartbeat)
+14. [System Status and Diagnostics](System-Status-and-Diagnostics)
+15. [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
+16. [Email and SMTP](Email-and-SMTP)
+17. [Packages](Packages)
+18. [Nginx Setup](Nginx-Setup)
+19. [Cloudflare Setup](Cloudflare-Setup)
+20. [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
+21. [ProxyCheck Setup](ProxyCheck-Setup)
+22. [Rewards and Withdrawals](Rewards-and-Withdrawals)
+23. [Rewards Fraud](Rewards-Fraud)
+24. [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
+25. [Requests and Compliance](Requests-and-Compliance)
+26. [Two-Factor Auth](Two-Factor-Auth)
+27. [Public API](Public-API)
+28. [Plugin Development](Plugin-Development)
+29. [Theme Overrides and Branding](Theme-Overrides-and-Branding)
+30. [Demo Mode and Demo Admin](Demo-Mode-and-Demo-Admin)
 
 ## What changed in v0.1.2
 
@@ -53,7 +58,10 @@ Use it when you need:
 
 - [Installation and Deployment](Installation-and-Deployment)
 - [Config Hub Reference](Config-Hub-Reference)
+- [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [Cron and Heartbeat](Cron-and-Heartbeat)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 
 ### Storage and delivery
 
@@ -65,6 +73,8 @@ Use it when you need:
 - [S3 Compatible Setup](S3-Compatible-Setup)
 - [Nginx Setup](Nginx-Setup)
 - [Uploads and Downloads](Uploads-and-Downloads)
+- [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+- [File Manager Guide](File-Manager-Guide)
 
 ### Accounts and protection
 

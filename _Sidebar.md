@@ -6,7 +6,10 @@
 
 - [Installation and Deployment](Installation-and-Deployment)
 - [Config Hub Reference](Config-Hub-Reference)
+- [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [Cron and Heartbeat](Cron-and-Heartbeat)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 
 ### Storage and delivery
 
@@ -18,6 +21,8 @@
 - [S3 Compatible Setup](S3-Compatible-Setup)
 - [Nginx Setup](Nginx-Setup)
 - [Uploads and Downloads](Uploads-and-Downloads)
+- [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+- [File Manager Guide](File-Manager-Guide)
 
 ### Accounts and protection
 
