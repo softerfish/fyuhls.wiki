@@ -1,48 +1,31 @@
-# stripe and paypal payments guide
+# Stripe and PayPal Payments
 
-fyuhls supports paid package checkout through Stripe and PayPal.
+fyuhls supports package checkout and payment gateway configuration from Config Hub.
 
-## before you configure payments
+## Stripe
 
-Make sure:
+Set:
 
-1. packages and prices are ready enough to test
-2. SMTP works if you want payment emails
-3. the site URL is correct
-4. cron is healthy
+- publishable key
+- secret key
+- webhook secret
 
-## stripe setup
+## PayPal
 
-1. Open `Admin > Config Hub > Monetization`.
-2. Enable `Stripe Checkout`.
-3. Enter the Stripe secret key.
-4. Enter the Stripe webhook secret.
-5. Save.
-6. Configure the Stripe webhook callback.
-7. Run a test purchase before going live.
+Set:
 
-## paypal setup
+- client ID
+- client secret
+- webhook ID
+- sandbox toggle
 
-1. Enable `PayPal Checkout`.
-2. Enter the PayPal client ID.
-3. Enter the PayPal client secret.
-4. Enter the PayPal webhook ID.
-5. Leave sandbox mode on until testing is complete.
-6. Save.
-7. Configure the webhook and return flow on the PayPal side.
-8. Run a sandbox purchase before going live.
+## v0.1.2 notes
 
-## what happens on success
+- callback and transaction handling are tighter and less trusting
+- payment transitions are safer than older loose state-change behavior
 
-1. fyuhls records the transaction
-2. the user's package is upgraded
-3. expiry or premium status is updated
-4. payment emails can be sent if enabled
+## Best practice
 
-## test checklist
-
-1. test one Stripe purchase
-2. test one PayPal purchase
-3. confirm the package changes correctly
-4. confirm the transaction status is correct
-5. confirm the related emails look right
+- test sandbox first
+- validate one completed payment end-to-end
+- only then move live package traffic onto the gateway

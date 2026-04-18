@@ -1,42 +1,25 @@
-# proxycheck.io setup guide
+# ProxyCheck Setup
 
-ProxyCheck is optional in fyuhls, but useful for VPN and proxy handling.
+ProxyCheck gives fyuhls VPN and proxy intelligence.
 
-## choose the mode first
+## Where it helps
 
-### enforcement mode
+- rate-limited abuse review
+- rewards fraud scoring
+- optional enforcement or intelligence-only modes
 
-- blocks VPN and proxy traffic before it reaches normal app flows
+## Setup steps
 
-### intelligence mode
+1. Add the ProxyCheck API key in Config Hub > Security.
+2. Choose the mode you want.
+3. Save.
+4. Test with known VPN and non-VPN traffic if possible.
 
-- allows traffic in
-- stores lookup results for fraud scoring and review
+## Modes
 
-## setup steps
+- enforcement mode blocks based on the configured rules
+- intelligence mode records signals without hard-blocking on its own
 
-1. Obtain your ProxyCheck API key.
-2. Open `Admin > Config Hub > Security > Identity & VPN`.
-3. Paste the key into `ProxyCheck.io API Key`.
-4. Select `Enforcement mode` or `Intelligence mode`.
-5. Add trusted IPs or ranges to the whitelist if needed.
-6. Save.
+## Best practice
 
-## operational advice
-
-1. if you also use Cloudflare, keep both configured
-2. Cloudflare helps with real-IP handling
-3. ProxyCheck helps with network classification
-4. together they produce better fraud and access intelligence
-
-## troubleshooting
-
-### key missing
-
-- ProxyCheck-backed behavior will not work correctly
-
-### too many good users blocked
-
-1. switch from enforcement to intelligence
-2. review whitelist entries
-3. confirm real-IP handling is correct first
+If you want richer fraud scoring without aggressively blocking users, start in intelligence mode and review the recorded signals first.

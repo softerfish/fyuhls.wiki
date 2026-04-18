@@ -1,292 +1,158 @@
-# config hub reference
+# Config Hub Reference
 
-This guide explains what each Config Hub area controls, what each setting affects in the live site, and what to review before changing it.
+Config Hub is the main settings surface for fyuhls.
 
-## before changing anything
+Tabs:
 
-1. record the current value first if the setting affects login, downloads, storage, or email
-2. save one logical group of changes at a time
-3. re-test the matching user flow after each high-impact change
-4. use maintenance mode before changing storage, download delivery, or core auth rules on a live site
+- General
+- Security
+- Email
+- Storage
+- Monetization
+- SEO
+- Cron
+- Downloads
+- Uploads
 
-## where the installer and database pieces fit
+## General
 
-- the installer writes the live database pointer to `config/database.php`
-- the setup SQL file lives in the top-level `database/` folder until installation is complete
-- once the site is installed, the `database/` folder is only a setup artifact and should be deleted
-- if you need to reinstall from scratch, remove `config/database.php` first and then run `install.php` again
+Use this for:
 
-## general
+- site name
+- registration behavior
+- maintenance mode
+- email verification requirements
+- reserved usernames
+- footer branding
+- FFmpeg path and enablement
+- demo mode
 
-### site name
+Notes:
 
-- changes the branded name used across the frontend, admin area, and system emails
-- use the exact public-facing brand you want users to see
+- maintenance mode still respects the revalidated admin auth path
+- demo mode is designed for controlled read-only walkthroughs, not normal operations
 
-### admin notification email
+## Security
 
-- receives admin-facing alerts such as abuse, DMCA, and operational notifications
-- use a monitored mailbox, not a placeholder
+Use this for:
 
-### reserved usernames
+- encryption notices and migration visibility
+- VPN and proxy handling
+- Cloudflare trust behavior
+- Turnstile and captcha placements
+- rate limits
+- 2FA policy
 
-- blocks public registration of sensitive or misleading names
-- enter a comma-separated list such as `admin,support,staff`
+v0.1.2 hardening to remember:
 
-### allow new registrations
+- trusted proxy handling is stricter
+- forwarded host and HTTPS trust behavior is tighter
+- security-sensitive failures now use more consistent HTTP status handling
 
-- opens or closes the public signup flow
+## Email
 
-### require email verification
+Use this for:
 
-- forces users to confirm their email before full access
-- recommended for public installs
+- SMTP host, port, auth, and encryption mode
+- sender address
+- email rate limit
+- SMTP test connection
+- test email sending
 
-### show powered by in footer
+The app validates SMTP host and port more aggressively now, including private-address safety checks.
 
-- changes public branding only
+## Storage
 
-### maintenance mode
+Use this for:
 
-- restricts the site to admins during upgrades or major changes
+- server inventory
+- active and read-only status
+- capacity planning
+- migration entry points
+- provider-specific setup notes
 
-### demo mode
+Detailed operational guidance lives in [Storage Nodes](Storage-Nodes).
 
-- enables the demo-account model
-- the demo admin is the designated read-only admin account
-- other admins continue to work normally
+## Monetization
 
-### ffmpeg enabled and ffmpeg path
+Use this for:
 
-- control server-side media-processing features
-- use a real binary path such as `/usr/bin/ffmpeg`
+- rewards enablement
+- affiliate enablement
+- PPD and PPS model settings
+- retention windows
+- payout methods
+- Stripe and PayPal settings
 
-## common configuration troubleshooting
+When rewards are enabled, cron also controls:
 
-### settings save but behavior does not change
+- reward queue flush
+- reward rollup
+- fraud scoring
+- held-earnings clearance
+- fraud event cleanup
 
-- re-test the exact matching user flow after save
-- check the Status page for application errors
-- make sure the setting is being changed on the correct tab and not overridden by package or delivery rules
+## SEO
 
-### links or redirects behave strangely
+Use this for:
 
-- confirm the site base URL is correct
-- confirm Cloudflare, reverse-proxy, and SSL settings match the real deployment
+- canonical base URL
+- homepage metadata
+- sitemap output
+- robots behavior
+- verification tags
+- custom head code
 
-### reinstall confusion
+Current behavior:
 
-- `config/database.php` is the runtime database pointer, not a disposable setup note
-- the disposable setup artifact is the `database/` folder that contains the schema file
+- the app uses a more trustworthy base URL path than older host-derived fallbacks
+- internal page indexing controls are stronger
 
-## security
+## Cron
 
-### vpn / proxy protection mode
+Use this for:
 
-- `Enforcement Mode` blocks VPN and proxy traffic
-- `Intelligence Mode` allows traffic but stores intelligence for fraud analysis
+- heartbeat visibility
+- task intervals
+- last-run timestamps
+- manual task execution
 
-### proxycheck.io api key
+If a task shows `Never`, check:
 
-- required for ProxyCheck-backed network intelligence or enforcement
+- whether the cron command path is correct
+- whether the code deployed to the cron path matches the live install
+- whether the feature gate for that task is enabled
 
-### vpn / proxy whitelist
+## Downloads
 
-- allows trusted IPs or ranges to bypass VPN/proxy handling
+Use this for:
 
-### login and registration rate limits
+- account-required downloads
+- active download tracking
+- CDN redirect behavior
+- Nginx completion log path
+- stream support
 
-- limit login and signup bursts
-- lower values are stricter
+Current safety rules:
 
-### enable 2fa and enforcement start date
+- CDN base URL must be a clean absolute HTTPS origin
+- Nginx completion log path is validated much more strictly
 
-- turn on the built-in 2FA system
-- optionally set a future enforcement date
+## Uploads
 
-### turnstile keys
+Use this for:
 
-- power captcha protection on selected forms
-- if the keys are blank, the placements do nothing
+- allowed extensions
+- concurrent upload behavior
+- chunking
+- remote URL upload behavior
+- duplicate detection
+- guest upload rules
 
-### turnstile placements
+## Operator habit
 
-Current placement set:
+When changing Config Hub settings:
 
-- `Login`
-- `User Registration`
-- `Guest Download`
-- `Free User Download`
-- `Report File`
-- `Contact Us`
-- `DMCA Form`
-
-Practical note:
-
-- if you choose Cloudflare Turnstile `Invisible` mode, users who submit very quickly can occasionally see `Please complete the captcha.` because the background token was not ready yet
-- `Managed` mode is the best default for most Fyuhls installs
-
-### trust cloudflare headers
-
-- makes fyuhls trust Cloudflare visitor IP headers
-- only enable this if the site is actually behind Cloudflare
-
-### sync cloudflare ip ranges
-
-- refreshes the trusted Cloudflare proxy ranges
-
-### encryption migration and database health
-
-- help review encryption status
-- encrypt remaining legacy plaintext rows
-- repair schema drift when needed
-
-## email
-
-### smtp host / port / encryption / auth
-
-- define how fyuhls connects to your mail provider
-
-### from address
-
-- sets the sender address users will see
-
-### sending rate limit
-
-- controls how quickly queued mail is sent
-
-### email templates
-
-- let you edit built-in subjects and message bodies for account, security, rewards, and payment mail
-
-## storage
-
-### add node
-
-- creates a new local or object-storage target
-
-### edit node
-
-- changes credentials, path, status, or delivery behavior for an existing node
-
-### b2 helper tools
-
-- `Load / Reload My B2 Buckets` discovers buckets and helps fill region and endpoint
-- `Apply Fyuhls CORS` writes the recommended browser-upload CORS rule to the selected B2 bucket
-
-### migrate files
-
-- moves stored objects between nodes without changing the user-facing file record
-
-### default / read-only / disabled
-
-- control where new uploads go and whether a node is still writable
-
-## monetization
-
-### enable rewards
-
-- master switch for uploader rewards, earnings, and withdrawals
-
-### enable affiliate program
-
-- turns on referral commissions and depends on rewards
-
-### monetization model
-
-Typical options:
-
-- `PPD`
-- `PPS`
-- `Mixed`
-
-### ppd limits
-
-Common controls include:
-
-- IP reward limit
-- min or max file size
-- min download progress
-- earnings caps
-- guest-only reward counting
-- proxy/VPN counting rules
-
-### video watch thresholds
-
-- apply to media-watch verification, not ordinary ZIP or file downloads
-
-### withdrawal methods
-
-- control which payout methods users can request
-
-### stripe and paypal keys
-
-- enable paid package checkout and webhook validation
-
-### ad placements
-
-- control the ad code shown on monetized download experiences
-
-## seo
-
-### homepage metadata
-
-- controls titles, descriptions, intro copy, and search-facing branding
-
-### title and description templates
-
-- control generated metadata for public file pages and other public content
-
-### sitemap and robots
-
-- control crawl invitations, sitemap output, and robots rules
-
-### verification tokens and custom head code
-
-- handle search-console ownership checks and approved metadata snippets
-
-## downloads
-
-### guest and free-user rules
-
-- control who can download and what friction applies
-
-### active download tracking
-
-- tracks app-controlled downloads so package concurrent-download limits can be enforced
-
-### delivery mode
-
-- controls whether downloads use PHP, Nginx, Apache, LiteSpeed, or direct object-storage paths where allowed
-
-### cdn or signed-origin behavior
-
-- control how public object-storage files may be delivered
-
-## uploads
-
-### require login for uploads
-
-- controls whether guests can upload
-
-### chunk size and multipart-friendly settings
-
-- affect reliability and performance for larger uploads
-
-### allowed extensions
-
-- restrict which file types users can upload
-
-### deduplication
-
-- allows fyuhls to reuse an existing stored object when checksum and size match
-
-## cron jobs
-
-### heartbeat cron path
-
-- keeps cleanup, queue work, reward processing, and maintenance running
-
-### manual cron trigger
-
-- lets admins manually test the cron runner
+- save one category at a time
+- test the related user flow immediately
+- if the setting affects storage, downloads, rewards, or email, check cron and status after the change

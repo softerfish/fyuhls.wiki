@@ -1,91 +1,58 @@
-# storage nodes guide
+# Storage Nodes
 
-This guide covers storage planning, node setup, delivery choices, and file migration.
+Storage Nodes control where files live and how fyuhls delivers them.
 
-## supported storage types
+## Supported patterns
 
-fyuhls supports:
+- local filesystem storage
+- object storage style backends
+- multiple active or read-only nodes
 
-- local storage
-- Cloudflare R2
-- Backblaze B2
-- Wasabi
-- generic S3-compatible providers
+## Delivery methods
 
-## add a new node
+- `php`
+- `nginx`
+- `apache`
+- `litespeed`
 
-1. Open `Admin > Config Hub > Storage`.
-2. Click `Add Node`.
-3. Select the storage type.
-4. Fill in the credentials or local path.
-5. Save.
-6. Test the node before using it for real uploads.
+What they mean:
 
-## node states
+- `php`: fyuhls authorizes and serves through the app path
+- `nginx`: fyuhls authorizes, then Nginx serves the file
+- `apache`: fyuhls authorizes, then Apache handoff serves the file
+- `litespeed`: fyuhls authorizes, then LiteSpeed handoff serves the file
 
-### active
+## Operational rules
 
-- accepts new uploads
-- serves existing files
+- use `read-only` before retiring a node
+- test one real download after changing delivery mode
+- treat path, bucket, and public URL changes as real infrastructure edits
+- migrate in batches, not one huge blind move
 
-### read-only
+## Delivery and payout nuance
 
-- stops new uploads
-- keeps old files downloadable
-- useful during migration or retirement
+For standard files:
 
-### disabled
+- Nginx can support threshold-based PPD verification when the completion-log pipeline is wired
+- Apache and LiteSpeed handoff may still fall back to app-controlled delivery when percent-based verification is required
 
-- removes the node from normal use
-- use carefully on nodes that still hold files
+## v0.1.2 notes
 
-## local storage checklist
+- storage path and provider safety checks are stricter
+- extra `storage/.htaccess` defense-in-depth was added
+- download delivery diagnostics in System Status are more useful for understanding CDN, signed-origin, and app-controlled mixes
 
-1. use a writable path
-2. keep it outside the web root when possible
-3. verify the PHP process can read and write it
-4. test one upload and one download
+## Recommended workflow for a new node
 
-## object-storage checklist
+1. Add the node.
+2. Test connection.
+3. Validate the delivery method.
+4. Upload one small file.
+5. Download that file through the live app.
+6. Only then send production traffic to it.
 
-1. confirm the bucket exists
-2. confirm the key has the right access
-3. confirm the endpoint matches the provider region
-4. confirm CORS is configured for browser multipart uploads
-5. test one upload and one download
+## Migration habits
 
-## multipart upload requirements
-
-Browser multipart uploads require the bucket to trust your site origin.
-
-The bucket should allow:
-
-- `PUT`
-- `GET`
-- `HEAD`
-
-And expose:
-
-- `ETag`
-
-If the bucket CORS is wrong, uploads fail even if the credentials are correct.
-
-## delivery planning
-
-Common delivery strategies include:
-
-- app-controlled PHP
-- Nginx-assisted delivery
-- Apache-assisted delivery
-- LiteSpeed-assisted delivery
-- direct object-storage delivery when allowed
-
-Speed, reward verification, and filename behavior can all affect the final path.
-
-## migrating files safely
-
-1. validate the destination node first
-2. start with a small batch
-3. verify migrated files download correctly
-4. watch System Status and logs during the run
-5. keep the source node read-only before disabling it entirely
+- keep source and destination selected between repeated batches when moving lots of files
+- verify one migrated file end-to-end before running another batch
+- if deduplicated stored objects are in play, use the stored-files admin tools to understand object reuse before aggressive cleanup

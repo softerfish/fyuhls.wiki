@@ -1,27 +1,19 @@
-# demo mode and demo admin guide
+# Demo Mode and Demo Admin
 
-fyuhls supports a designated demo admin account for read-only demonstrations.
+Demo mode is for safe product walkthroughs, not normal admin work.
 
-## how it works
+## What it does
 
-- demo mode is a feature flag
-- one admin account can be marked as the demo admin
-- that account sees a redacted, read-only admin experience
-- other admin accounts continue to work normally
+- creates a read-only demonstration experience for the chosen demo admin account
+- hides or redacts sensitive values in the UI
 
-## what the demo admin cannot do
+## Good use cases
 
-The demo admin should not be able to:
+- showing the admin area publicly
+- sales demos
+- product tours
 
-- change config settings
-- change security settings
-- change storage server settings
-- trigger sensitive infrastructure actions
-- view unredacted secrets and sensitive data
+## Avoid
 
-## how to assign the demo admin
-
-1. open `Admin > Users`
-2. find the admin account you want to use for demos
-3. set that account as the demo admin
-4. log in as that account and confirm the restrictions are active
+- using demo mode as a normal admin workflow
+- assuming demo restrictions replace normal security hardening

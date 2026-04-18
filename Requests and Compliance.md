@@ -1,63 +1,25 @@
-# requests, abuse, and dmca guide
+# Requests and Compliance
 
-fyuhls uses a unified admin inbox for general requests, abuse reports, and DMCA notices.
+This page covers abuse, DMCA, and general contact handling.
 
-## what enters the queue
+## Main queues
 
-- contact requests
 - abuse reports
-- DMCA submissions
+- DMCA reports
+- contact messages
 
-These are different request types and should not be handled the same way.
+## Operator workflow
 
-## daily review flow
+- review new requests quickly
+- keep moderation queue counts low
+- use the combined request flow when triaging work
+- preserve notes for sensitive or repeat issues
 
-1. Open `Admin > Requests`.
-2. Filter by type if needed.
-3. Read the item fully.
-4. Add an internal note if another admin may need context later.
-5. Reply only when the request type actually calls for a reply.
-6. Update the status after a real review.
+## Security and hardening
 
-## contact requests
+Public abuse, DMCA, and contact flows are rate-limited more directly now than older versions.
 
-Recommended flow:
+## Related pages
 
-1. read the message
-2. reply from the item
-3. keep the reply short and professional
-4. update the status
-
-## abuse reports
-
-Recommended flow:
-
-1. review the target file
-2. review the reason and details
-3. decide whether the file should stay active, be disabled, or be deleted
-4. record an internal note
-5. update the report status
-
-Important:
-
-- deleting one file record should only affect that generated file URL
-- other still-valid file records pointing to the same stored object should remain active until they are removed too
-
-## dmca notices
-
-Recommended flow:
-
-1. read the notice carefully
-2. identify the file involved
-3. record what was reviewed
-4. reply when acknowledgment or clarification is needed
-5. update the status after action
-
-## internal notes
-
-Good notes answer:
-
-1. what was reviewed
-2. what action was taken
-3. why the decision was made
-4. what the next admin should know
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Rewards Fraud](Rewards-Fraud)

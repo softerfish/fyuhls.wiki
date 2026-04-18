@@ -1,93 +1,66 @@
-# uploads and downloads guide
+# Uploads and Downloads
 
-This guide covers upload behavior, download behavior, delivery choices, and how those settings interact with packages and monetization.
+This page covers the main upload and delivery behavior users feel directly.
 
-## upload setup
+## Upload side
 
-1. Open `Admin > Config Hub > Uploads`.
-2. Decide whether uploads require login.
-3. Review chunked or multipart-friendly settings.
-4. Set a chunk size that fits your host and storage provider.
-5. Choose allowed file extensions.
-6. Decide whether deduplication should be enabled.
-7. Save.
+fyuhls supports:
 
-## upload setting meanings
+- chunked uploads
+- duplicate detection
+- remote URL uploads
+- package-based limits
+- extension allowlists
 
-### require login for uploads
+## Download side
 
-- controls whether guests can upload
-- if guest uploads are allowed, make sure the public guest upload entry point is visible and tested
+Downloads can be:
 
-### chunk size
+- app-controlled
+- CDN redirected
+- signed-origin object delivery
+- Nginx, Apache, or LiteSpeed handoff
 
-- affects how the client breaks uploads into parts or chunks
-- should be large enough for efficiency without making uploads fragile
+The app decides the actual path based on:
 
-### allowed file extensions
+- file visibility
+- storage backend
+- download settings
+- package rules
+- verification and progress requirements
 
-- defines what users are allowed to upload
+## v0.1.2 upload and download changes
 
-### deduplication
+- shared download pages now use a cleaner internal architecture with reusable partials
+- daily limit states and download state pages are more consistent
+- file-manager bulk behavior is better
+- upload errors are clearer than the older generic failure path
+- download/share behavior is more consistent with current page links and share fields
 
-- allows fyuhls to reuse an existing stored object when checksum and size match
-- users still get separate logical file records
+## File manager highlights
 
-## download setup
+Current file-manager behavior includes:
 
-1. Open `Admin > Config Hub > Downloads`.
-2. Decide whether users must log in to download.
-3. Add blocked country codes if needed.
-4. Turn on active download tracking if package concurrency rules need it.
-5. Pick delivery settings that match your infrastructure and payout goals.
-6. Save.
+- bulk selection and actions
+- search and filter chips
+- largest-first sorting
+- live updates for several actions
+- cleaner grid/list handling
 
-## delivery modes
+## Operator checks after changing upload or download settings
 
-### app-controlled php
+- upload a small file
+- upload a large file
+- try a blocked extension
+- test a public download page
+- test a private or protected download path
+- test one file-manager download action
 
-- most universally compatible
-- strongest ordinary file-delivery control
+## Active tracking and completion
 
-### nginx handoff
+If you rely on concurrency-sensitive or payout-sensitive download behavior, also verify:
 
-- faster when configured correctly
-- strongest non-PHP option for percent-based standard-file payout verification when the completion log is configured
-
-### apache or litespeed handoff
-
-- can be faster in some environments
-- standard-file flows may fall back to PHP when strict percent-based payout verification is required
-
-### direct object-storage delivery
-
-- fastest when allowed
-- not always compatible with every package or reward-proof rule
-
-## active download tracking
-
-This matters when you use package concurrent-download limits.
-
-If users hit unexpected download-limit errors, check:
-
-1. package concurrent-download limit
-2. active download tracking
-3. stale active download rows
-
-## remote url downloads
-
-If you enable background remote URL processing:
-
-1. cron must run every minute
-2. otherwise remote jobs queue up and appear stuck
-
-## testing checklist
-
-Whenever you change upload or download settings, test:
-
-1. one small upload
-2. one large upload
-3. one guest or free-user download
-4. one logged-in user download
-5. one file on each storage provider you use
-6. one duplicate upload if deduplication is enabled
+- active download tracking
+- completion logs
+- cron ingestion jobs
+- the delivery diagnostics section in System Status

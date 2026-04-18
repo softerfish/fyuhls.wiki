@@ -1,37 +1,15 @@
-# two-factor authentication guide
+# Two-Factor Auth
 
-This guide covers the built-in two-factor authentication system in fyuhls.
+Two-factor auth is controlled from Config Hub > Security.
 
-## what 2fa protects
+## Use it for
 
-2FA adds a second factor beyond the password.
+- admin protection
+- staged enforcement
+- stronger account security on higher-risk installs
 
-It is especially important for:
+## Operational advice
 
-- admins
-- payout-eligible users
-- staff accounts
-- any user with financial or moderation access
-
-## basic setup
-
-1. Open `Admin > Config Hub > Security > Identity & VPN`.
-2. Turn on `Enable 2FA`.
-3. Save.
-4. Test enrollment with a non-critical account first.
-
-## enforcement
-
-You can keep 2FA optional or enforce it starting on a future date.
-
-### enforcement start date
-
-- before the date, users can choose whether to enroll
-- after the date, users without 2FA are pushed into setup
-
-## recommended rollout
-
-1. enroll admins first
-2. test recovery handling internally
-3. announce the future enforcement date if you plan to require it
-4. only then set the enforcement date
+- enable it in a controlled rollout
+- test recovery and enforcement dates before forcing it widely
+- make sure your email and support paths are ready before aggressive rollout

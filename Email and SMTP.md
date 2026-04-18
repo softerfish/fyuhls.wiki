@@ -1,79 +1,41 @@
-# email and smtp guide
+# Email and SMTP
 
-fyuhls uses SMTP and an internal queue for account, security, rewards, payout, and payment emails.
+Use this page for outbound email setup and troubleshooting.
 
-## basic smtp setup
+## In fyuhls
 
-1. Open `Admin > Config Hub > Email`.
-2. Enter the SMTP host.
-3. Enter the SMTP port.
-4. Set the sender name and from address.
-5. Choose the correct encryption mode.
-6. Turn on authentication if your provider requires it.
-7. Enter the SMTP username and password.
-8. Save.
+Config Hub > Email handles:
 
-## test sequence
+- SMTP host
+- SMTP port
+- encryption mode
+- auth username and password
+- sender address
+- rate limit
+- test connection
+- test email
 
-Always test in this order:
+## v0.1.2 notes
 
-1. save the settings
-2. click `Test Connection`
-3. click `Send Test Email`
-4. confirm the message lands in a real inbox
+- SMTP host validation is stricter
+- unsafe private or loopback targets are rejected
+- you should use the email config page for SMTP issues, not the support page
 
-## queue behavior
+## Best practice
 
-fyuhls uses a queue-aware model for outgoing mail.
+- save the SMTP form
+- test connection
+- send a test email
+- then test one real password-reset or verification flow
 
-That means:
-
-- a save or trigger may only enqueue the message first
-- cron must run so queued mail continues to send
-- SMTP can be configured correctly and still feel broken if cron is not running
-
-## templates
-
-Templates are grouped into categories such as:
-
-- Account
-- Security
-- Rewards
-- Payments
-
-When editing templates:
-
-1. keep the message short and clear
-2. preserve any variables the template expects
-3. verify links still point to the right site URL
-4. send a test if the template is important
-
-## troubleshooting
-
-### test connection fails
+## If delivery fails
 
 Check:
 
-1. SMTP host
-2. port
-3. encryption mode
-4. username and password
-5. firewall or outbound port restrictions
-
-### connection works but mail never arrives
-
-Check:
-
-1. spam folder
-2. sender reputation
-3. SPF, DKIM, and DMARC
-4. queue and cron health
-
-## launch checklist
-
-1. configure SMTP
-2. test connection
-3. send a test email
-4. verify password-reset mail
-5. verify account-verification mail
-6. confirm cron is processing the queue
+- host
+- port
+- auth mode
+- secure method
+- sender address
+- queue health
+- recent logs in System Status

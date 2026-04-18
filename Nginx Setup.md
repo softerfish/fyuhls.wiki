@@ -1,63 +1,40 @@
-# nginx setup
+# Nginx Setup
 
-Use this guide when you are intentionally running Fyuhls on your own Nginx stack instead of a standard shared-host Apache or LiteSpeed environment.
+This page covers the Nginx-specific delivery and logging path for fyuhls.
 
-## when nginx is a good fit
+## Main reasons to use it
 
-- you control the server yourself
-- you want `X-Accel-Redirect` for local-file delivery
-- you want a dedicated completion log for payout-proof or download reconciliation work
+- faster local-file delivery
+- lower PHP overhead on downloads
+- better threshold-based completion tracking when the completion log is configured
 
-## when nginx is not required
+## Core concepts
 
-- shared hosting
-- cPanel or DirectAdmin installs that already work on Apache or LiteSpeed
-- object-storage setups where direct signed delivery is doing the heavy lifting
+- fyuhls authorizes the download
+- Nginx performs the actual file handoff
+- completion logs can feed back into payout or verification-sensitive flows
 
-## recommended model
+## Required checks
 
-For local-file delivery:
+- Nginx handoff headers are configured correctly
+- the completion log path matches the path configured in fyuhls
+- the log file is writable by Nginx and readable by the app
 
-1. PHP authorizes the request.
-2. Nginx serves the protected file with `X-Accel-Redirect`.
-3. Nginx writes the completion log entry.
-4. Fyuhls cron reconciles the final download facts.
+## v0.1.2 notes
 
-For object storage:
+- the Nginx completion log path is validated much more strictly
+- the example Nginx config includes a `/storage/` deny reminder
+- download diagnostics in System Status now make it easier to see whether traffic is app-controlled, signed-origin, or CDN-eligible
 
-- prefer signed origin delivery or CDN-backed delivery
-- do not force PHP into the bulk-transfer path unless package or proof rules require it
+## Troubleshooting
 
-## baseline checklist
+If downloads work but completion-sensitive behavior does not:
 
-1. point the web root at `public/`
-2. confirm PHP-FPM is working
-3. confirm clean URLs route to `index.php`
-4. configure the protected internal downloads location
-5. configure the completion log if you rely on download verification
-6. run a real upload and download test before launch
+- check the completion log path
+- check cron
+- check the Nginx completion log ingestion task
 
-## common mistakes
+If downloads fail outright:
 
-- pointing the web root at the project root instead of `public/`
-- exposing `storage/`, `src/`, or `config/`
-- enabling an internal handoff path for object storage keys that are not real filesystem paths
-- forgetting the cron reader for the completion log
-
-## troubleshooting
-
-### downloads start but payouts or completion rules do not reconcile
-
-- confirm the Nginx completion log path is correct
-- confirm cron is running every minute
-- confirm Fyuhls is reading the same log file Nginx is writing
-
-### downloads fail under handoff mode
-
-- confirm the protected alias path points at the actual local upload directory
-- confirm the file server is using a local filesystem path, not an object-storage key
-
-### no benefit over php
-
-- Nginx handoff mainly helps local-file delivery
-- if the file lives in object storage, the better path is usually signed direct delivery, not PHP plus Nginx plus storage relay
+- verify handoff config first
+- then test a normal PHP delivery path to isolate whether the break is in Nginx or the app

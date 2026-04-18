@@ -1,48 +1,39 @@
-# system status and diagnostics guide
+# System Status and Diagnostics
 
-System Status is where you validate the health of the install, review errors, inspect logs, and prepare support data.
+Use this page to understand live health, logs, and diagnostics.
 
-## what system status is for
+## What you will find there
 
-Use it to review:
+- recent system errors
+- storage and delivery diagnostics
+- cron health
+- cache status
+- queue and environment signals
 
-- health checks
-- environment status
-- application logs
-- recent errors
-- update status
-- support exports
-- delivery and storage diagnostics
+## Cache status explanation
 
-## application logs
+- `OPTIMIZED` means the dashboard is reading the prepared `system_stats` row
+- `LIVE (SLOW)` means it is recalculating totals directly from live tables because the cached row is missing or stale
 
-The application log:
+If the dashboard stays on `LIVE (SLOW)`:
 
-- is capped at `25 MB`
-- overwrites itself once the cap is hit
-- shows the current size in the admin UI
+- check cron
+- check the `refresh_stats` task
+- verify the install is not running mismatched code paths
 
-## recent system errors
+## Support bundle
 
-Use this area when:
+The support center and status page work together:
 
-- a save behaves strangely
-- an upload or download fails
-- SMTP tests fail
-- cron or storage actions seem broken
+- status helps you inspect live diagnostics
+- support helps you prepare exportable context for troubleshooting
 
-## updates
+## Download diagnostics
 
-The updates area compares installed and latest release versions.
+Use the delivery diagnostics section to understand whether downloads are currently favoring:
 
-If it looks stale, remember release data may be cached briefly.
+- app-controlled delivery
+- signed-origin delivery
+- CDN-eligible public object delivery
 
-## support exports
-
-Support exports are safer than sharing raw logs directly.
-
-Use them for:
-
-- troubleshooting
-- support requests
-- environment review
+That matters a lot for payout-sensitive and completion-sensitive setups.

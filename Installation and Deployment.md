@@ -1,91 +1,87 @@
-# installation and deployment guide
+# Installation and Deployment
 
-This guide is the long-form install reference for fyuhls.
+This page is the practical install guide for fyuhls `v0.1.2`.
 
-## server requirements
+## Base requirements
 
-fyuhls is intended for Linux-based hosting.
-
-Minimum expectations:
-
+- Linux hosting
 - PHP 8.2 or newer
 - MySQL or MariaDB
 - PDO MySQL
 - OpenSSL
 - cURL
-- sockets
-- clean URL support such as Apache `mod_rewrite`
+- URL rewriting support
+- writable `storage/` and config path targets
 
-## correct project layout
+## Recommended project layout
 
-Upload the full project to a folder outside your public web root when possible.
+- keep the full project outside the public web root when possible
+- point the domain or subdomain document root at the project's `public/` directory
+- keep the generated hidden config file outside the webroot
 
-Typical example:
+Example:
 
-```text
-/home/yourusername/domain.com/fyuhls/
-  public/
-  src/
-  config/
-  database/
-  storage/
-  vendor/
-  docs/
-```
+- project root: `/home/username/fyuhls`
+- document root: `/home/username/fyuhls/public`
 
-## correct document root
+## Installation flow
 
-The web-facing document root should point to:
+1. Upload the full project, including `src`, `public`, `vendor`, `config`, and `storage`.
+2. Create the database and database user first.
+3. Point the site to `public/`.
+4. Visit `/install.php`.
+5. Complete the installer with database and admin credentials.
+6. Let the installer generate the hidden config path automatically.
+7. Visit `/post_install_check.php`.
+8. Configure cron, storage, email, packages, downloads, uploads, SEO, and security.
 
-```text
-/home/yourusername/domain.com/fyuhls/public
-```
+## v0.1.2 install behavior
 
-Not the project root.
+- the installer enforces HTTPS outside local development
+- hidden config targets are restricted to safe absolute `.php` files
+- unsafe config targets inside the webroot or normal config directory are blocked
+- the app can auto-rotate an insecure default `app_key` when the hidden config file is writable
 
-## installer flow
+## First-run checklist
 
-1. create the database and database user first
-2. point the document root to `public/`
-3. visit `/install.php`
-4. enter database details
-5. choose a hidden config path outside the public web root when possible
-6. create the initial admin account
-7. run `/post_install_check.php`
+- confirm the hidden config file exists and is outside the webroot
+- check System Status
+- configure cron
+- configure at least one storage node
+- test email delivery
+- review upload and download rules
+- review security, proxy, and captcha settings
+- review SEO settings and canonical URL
 
-During setup:
+## Cron heartbeat
 
-- the schema file is read from the top-level `database/` folder
-- after install succeeds, delete the `database/` folder if it still exists
+fyuhls expects the cron runner to execute every minute:
 
-## cron
-
-The heartbeat cron should run every minute.
-
-Typical example:
-
-```text
+```bash
 * * * * * php /home/yourusername/fyuhls/src/Cron/Run.php
 ```
 
-## large upload baseline
+Without cron:
 
-A practical baseline:
+- cleanup will drift
+- email queue work will stall
+- dashboard cached stats may fall back to live mode
+- reward and fraud jobs will not process
+- multipart upload recovery and reconciliation will not run
 
-- `upload_max_filesize = 256M`
-- `post_max_size = 300M`
-- `max_execution_time = 3600`
-- `memory_limit = 512M`
+## Control panel notes
 
-## after installation
+### cPanel
 
-Before launch:
+- change the domain document root to the project `public/` folder
 
-1. configure Config Hub
-2. configure storage
-3. configure uploads and downloads
-4. configure SMTP
-5. create packages
-6. confirm cron is healthy
-7. delete `install.php` and `post_install_check.php`
-8. delete the `database/` folder if the installer did not remove it automatically
+### DirectAdmin
+
+- update the public path so the live domain points to `public/`
+
+## Deployment habits
+
+- treat storage-path changes as infrastructure changes, not cosmetic edits
+- test one upload, one download, one delete, and one password-reset flow after deployment
+- if using object storage, validate bucket CORS and delivery behavior before public launch
+- if using updater preview/apply, review the preview report before applying changes on a modified install
