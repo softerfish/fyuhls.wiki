@@ -11,6 +11,7 @@ fyuhls supports:
 - remote URL uploads
 - package-based limits
 - extension allowlists
+- local-storage multipart uploads through the app when a local node is active
 
 ## Download side
 
@@ -29,12 +30,13 @@ The app decides the actual path based on:
 - package rules
 - verification and progress requirements
 
-## v0.1.2 upload and download changes
+## Recent upload and download changes
 
 - shared download pages now use a cleaner internal architecture with reusable partials
 - daily limit states and download state pages are more consistent
 - file-manager bulk behavior is better
 - upload errors are clearer than the older generic failure path
+- local storage now works with the modern multipart uploader instead of failing with the older multipart-support mismatch
 - download/share behavior is more consistent with current page links and share fields
 
 ## File manager highlights
@@ -55,6 +57,20 @@ Current file-manager behavior includes:
 - test a public download page
 - test a private or protected download path
 - test one file-manager download action
+- if using Local Storage, test one real multipart upload larger than a single chunk
+- if using remote object storage, test both connection and one real browser upload
+
+## Troubleshooting guidance
+
+If uploads stall or error:
+
+- check package limits
+- check storage health
+- check CORS for object storage
+- check whether the node is local storage vs remote object storage
+- check System Status and background jobs
+
+If the failing install uses Local Storage, do not assume a Wasabi, B2, or R2-style bucket problem. Local storage now uses an app-routed multipart path, so local permissions and route availability matter more than bucket CORS.
 
 ## Active tracking and completion
 

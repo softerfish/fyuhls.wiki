@@ -22,6 +22,11 @@ What they mean:
 - `apache`: fyuhls authorizes, then Apache handoff serves the file
 - `litespeed`: fyuhls authorizes, then LiteSpeed handoff serves the file
 
+One important operator distinction:
+
+- local filesystem nodes can use true handoff with the web server
+- remote object-storage nodes may fall back to streamed delivery or app-managed tests even when a handoff-style delivery method is selected
+
 ## Operational rules
 
 - use `read-only` before retiring a node
@@ -36,11 +41,22 @@ For standard files:
 - Nginx can support threshold-based PPD verification when the completion-log pipeline is wired
 - Apache and LiteSpeed handoff may still fall back to app-controlled delivery when percent-based verification is required
 
-## v0.1.2 notes
+## Recent notes
 
 - storage path and provider safety checks are stricter
+- file-server delivery tests are more tolerant of mixed config shapes in the admin UI and storage helpers
 - extra `storage/.htaccess` defense-in-depth was added
 - download delivery diagnostics in System Status are more useful for understanding CDN, signed-origin, and app-controlled mixes
+
+## Delivery test nuance
+
+Do not read every delivery test result the same way:
+
+- local storage plus Nginx can verify real Nginx handoff behavior
+- remote object storage plus Nginx may still use a fallback streamed test path
+- remote object storage plus Apache or LiteSpeed should be treated carefully because true filesystem handoff only makes sense when the file exists on a local path the web server can read
+
+If a node is Wasabi, B2, R2, or generic S3, always follow the delivery test with one real upload and one real download through the live app.
 
 ## Recommended workflow for a new node
 

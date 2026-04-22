@@ -1,6 +1,6 @@
 # fyuhls wiki
 
-This wiki is the operator handbook for fyuhls `v0.1.2`.
+This wiki is the operator handbook for fyuhls `v0.1.4`.
 
 Use it when you need:
 
@@ -43,14 +43,13 @@ Use it when you need:
 29. [Theme Overrides and Branding](Theme-Overrides-and-Branding)
 30. [Demo Mode and Demo Admin](Demo-Mode-and-Demo-Admin)
 
-## What changed in v0.1.2
+## What changed in v0.1.4
 
-- installer and hidden-config handling were hardened
-- updater preview/apply behavior was rebuilt around safer core-file ownership rules
-- download pages were refactored onto shared rendering paths and partials
-- file manager behavior expanded with better bulk actions, live updates, and filtering
-- admin dashboard became more action-focused with attention strips and clickable metric chips
-- API and share-field behavior were updated to match the current download page architecture
+- local-storage uploads now work with the modern multipart uploader instead of failing behind the old multipart-support mismatch
+- storage-node delivery tests and storage config parsing are more tolerant, especially for admin delivery checks and mixed config shapes
+- affiliate and referral behavior was cleaned up around referral attribution, hold windows, reversal handling, and clearer monetization settings
+- installer and post-install behavior were tightened further for hidden config handling and safer setup cleanup
+- download-page actions, deletion history, and save-to-account behavior were expanded and audited more carefully
 
 ## Page map
 

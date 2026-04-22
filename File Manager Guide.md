@@ -108,6 +108,13 @@ If uploads stall or error:
 - check CORS for object storage
 - check System Status and background jobs
 
+If the user is on Local Storage, remember that the likely failure domain is different from object storage:
+
+- local permissions
+- route availability
+- request size limits
+- multipart temp staging
+
 ## Searching and filtering
 
 Important filters:
@@ -165,6 +172,7 @@ Copy is for duplication. Move is for organization.
 Depending on site rules and package permissions, users may be able to:
 
 - copy share links
+- save a public file into their own account from the download page without re-uploading it
 - switch between public and private
 - use share-field formats from the share/download UI
 
