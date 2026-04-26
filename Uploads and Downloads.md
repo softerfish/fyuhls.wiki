@@ -12,6 +12,7 @@ fyuhls supports:
 - package-based limits
 - extension allowlists
 - local-storage multipart uploads through the app when a local node is active
+- a download-page save action for signed-in users when enabled by config
 
 ## Download side
 
@@ -38,6 +39,7 @@ The app decides the actual path based on:
 - upload errors are clearer than the older generic failure path
 - local storage now works with the modern multipart uploader instead of failing with the older multipart-support mismatch
 - download/share behavior is more consistent with current page links and share fields
+- download-like blocked or denied pages now stay more aligned with the normal download page layout and ad behavior
 
 ## File manager highlights
 
@@ -59,6 +61,7 @@ Current file-manager behavior includes:
 - test one file-manager download action
 - if using Local Storage, test one real multipart upload larger than a single chunk
 - if using remote object storage, test both connection and one real browser upload
+- if using download-page save actions, test one signed-in save-to-account action for the user types you enabled
 
 ## Troubleshooting guidance
 
@@ -80,3 +83,13 @@ If you rely on concurrency-sensitive or payout-sensitive download behavior, also
 - completion logs
 - cron ingestion jobs
 - the delivery diagnostics section in System Status
+
+## Related admin areas
+
+For most operator changes in this area, you will move between:
+
+- **Config Hub > Uploads**
+- **Config Hub > Downloads**
+- **Storage Nodes**
+- **Packages**
+- **System Status**

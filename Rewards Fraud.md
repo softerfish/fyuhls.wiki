@@ -10,12 +10,47 @@ Rewards Fraud is the scoring and review layer for monetized download activity.
 - supports review and later clearance
 - keeps referral child earnings aligned with the parent earning lifecycle
 
+## What is on the page
+
+Top-level metrics currently include:
+
+- **Held Earnings**
+- **Flagged Earnings**
+- **Cleared Today**
+- **Reversed Today**
+- **High-Risk Uploaders**
+- **Review Queue**
+
+Main operating areas include:
+
+- **Intelligence Health**
+- **Protection Settings**
+- **Review Queue**
+- **Uploader Risk Scores**
+- **Network Insights**
+
 ## Important operators signals
 
 - repeated network patterns
 - suspicious downloader behavior
 - high-risk held earnings
 - sessions that do not match expected completion behavior
+
+## Protection Settings
+
+This page is where you edit fraud scoring behavior directly.
+
+Common controls include:
+
+- master enablement
+- verified completion requirement
+- auto-clear low-risk earnings
+- Cloudflare intelligence usage
+- proxy intelligence usage
+- hash and browser-fingerprint style clustering signals
+- ASN and network classification
+- downloader verification and linked-account rules
+- hold period and threshold tuning
 
 ## Background jobs
 
@@ -26,6 +61,18 @@ When rewards are enabled, cron should run:
 - `fraud_cleanup`
 
 If those tasks stay at `Never`, check the live cron path and make sure the deployed `src/Cron/Run.php` is the current one.
+
+## Review actions
+
+The **Review Queue** is where you make manual decisions on held or flagged earnings.
+
+Actions:
+
+- **Clear**: approve the earning so it can move forward normally
+- **Keep Held**: leave it in manual review while you gather more evidence
+- **Reverse**: reject the earning and record the fraud decision
+
+Use the review note when the case may need later explanation during withdrawal review or support follow-up.
 
 ## Parent and child earning behavior
 
@@ -47,4 +94,14 @@ If a pentest or support report shows those states drifting apart, treat it as a 
 - do not treat fraud signals as only a one-time setup
 - review holds and patterns regularly
 - combine fraud review with withdrawals review for suspicious accounts
+- check **Intelligence Health** before trusting country or ASN signals
+- use ProxyCheck **Intelligence** mode when you want stronger scoring signals without hard-blocking visitors
 - test one real PPD reward and one real PPS reward after changing monetization logic so you can confirm that fraud hold and release behavior still matches expectations
+
+## Related configuration
+
+Fraud review depends heavily on:
+
+- **Config Hub > Security > Identity & VPN** for ProxyCheck mode
+- **Config Hub > Security > Cloudflare** for real visitor IP restoration
+- **Config Hub > Cron** for fraud scoring, cleanup, and clearance jobs

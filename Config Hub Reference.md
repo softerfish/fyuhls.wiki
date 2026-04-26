@@ -43,6 +43,20 @@ Use this for:
 - rate limits
 - 2FA policy
 
+Current structure to remember:
+
+- **Identity & VPN** holds Protection Mode, ProxyCheck key, whitelist, and login or registration rate limits
+- **Two-Factor Authentication** is saved separately inside the Security area
+- **Captcha** stores Turnstile keys and placements
+- **Cloudflare** handles trusted-header behavior and IP-range sync
+- **Migration** and **Database Health** are action areas, not normal settings forms
+
+Protection Mode now has three clear states:
+
+- **None**: do not query ProxyCheck and do not block VPN/proxy traffic
+- **Enforcement**: block suspicious VPN/proxy traffic before it reaches normal app flows
+- **Intelligence**: query ProxyCheck and store the result for fraud scoring without blocking by itself
+
 v0.1.2 hardening to remember:
 
 - trusted proxy handling is stricter
@@ -58,6 +72,7 @@ Use this for:
 - email rate limit
 - SMTP test connection
 - test email sending
+- system email templates
 
 The app validates SMTP host and port more aggressively now, including private-address safety checks.
 
@@ -128,9 +143,12 @@ If a task shows `Never`, check:
 Use this for:
 
 - account-required downloads
+- country download blocks
 - active download tracking
+- remote URL background processing
 - CDN redirect behavior
 - Nginx completion log path
+- Nginx completion retention and ingestion limits
 - stream support
 
 Current safety rules:
@@ -145,9 +163,11 @@ Use this for:
 - allowed extensions
 - concurrent upload behavior
 - chunking
-- remote URL upload behavior
 - duplicate detection
 - guest upload rules
+- hide upload popup behavior
+- original filename in URL behavior
+- download-page save actions for free, premium, and admin users
 
 ## Operator habit
 

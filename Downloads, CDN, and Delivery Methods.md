@@ -94,6 +94,17 @@ Important settings there include:
 - enable CDN redirects for eligible public object-storage files
 - CDN base URL
 
+The same user-facing download family now shares a more consistent rendering path for:
+
+- normal download pages
+- file not found states
+- private-file states
+- VPN or proxy blocked states
+- account-required and region-blocked states
+- limit and expired-link states
+
+That matters because ad placement and blocked-state messaging are now much more consistent across those pages.
+
 ## Package rules still matter
 
 Even if delivery is technically available, package settings can still control:
@@ -135,6 +146,7 @@ They are a poor fit when:
 
 - the file should stay tightly app-controlled
 - you depend on transport behavior that requires tighter app visibility
+- you need delivery behavior that should remain tightly coupled to rewards verification or fraud review
 
 ## Streaming vs ordinary downloads
 
@@ -161,6 +173,7 @@ Check:
 - whether you are using a start-based or completion-aware path
 - Nginx completion log configuration
 - whether the path is appropriate for your payout-proof requirements
+- whether the Security page is using ProxyCheck **Intelligence** mode when you expect proxy/VPN signals to feed Rewards Fraud without blocking downloads
 
 ### "The CDN redirect is wrong"
 

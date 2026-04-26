@@ -5,7 +5,7 @@ Storage Nodes control where files live and how fyuhls delivers them.
 ## Supported patterns
 
 - local filesystem storage
-- object storage style backends
+- object storage style backends including Cloudflare R2, Backblaze B2, Wasabi, and generic S3-compatible providers
 - multiple active or read-only nodes
 
 ## Delivery methods
@@ -33,6 +33,22 @@ One important operator distinction:
 - test one real download after changing delivery mode
 - treat path, bucket, and public URL changes as real infrastructure edits
 - migrate in batches, not one huge blind move
+
+## What the Storage page now helps with
+
+The main Storage tab in Config Hub is the control surface for:
+
+- node inventory and status
+- capacity overview
+- node connection testing
+- add-node and edit-node entry points
+- migration entry points
+
+For Backblaze B2 specifically, the add and edit pages also include:
+
+- bucket discovery
+- bucket auto-fill helpers
+- **Apply Fyuhls CORS** automation for browser-upload CORS rules
 
 ## Delivery and payout nuance
 
@@ -67,8 +83,18 @@ If a node is Wasabi, B2, R2, or generic S3, always follow the delivery test with
 5. Download that file through the live app.
 6. Only then send production traffic to it.
 
+If the node is B2, Wasabi, R2, or generic S3-compatible storage, also verify:
+
+- browser upload CORS
+- exposed `ETag` behavior
+- one real multipart browser upload larger than a single chunk
+
 ## Migration habits
 
 - keep source and destination selected between repeated batches when moving lots of files
 - verify one migrated file end-to-end before running another batch
 - if deduplicated stored objects are in play, use the stored-files admin tools to understand object reuse before aggressive cleanup
+
+## Caution on edit vs migrate
+
+Do not treat an edit to bucket, path, or public URL as a cosmetic change on a live node. If existing files already depend on that location, use the migration workflow instead of silently re-pointing the node.
