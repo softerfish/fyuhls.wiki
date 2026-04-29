@@ -13,6 +13,7 @@ Tabs:
 - Cron
 - Downloads
 - Uploads
+- Link Checker
 
 ## General
 
@@ -42,6 +43,7 @@ Use this for:
 - Turnstile and captcha placements
 - rate limits
 - 2FA policy
+- database drift and schema health visibility
 
 Current structure to remember:
 
@@ -51,17 +53,17 @@ Current structure to remember:
 - **Cloudflare** handles trusted-header behavior and IP-range sync
 - **Migration** and **Database Health** are action areas, not normal settings forms
 
+The Security area can now also surface migration and database-health notices into:
+
+- the **Security** tab badge
+- the main **Config Hub** sidebar notice
+- **Attention Needed** on the admin dashboard
+
 Protection Mode now has three clear states:
 
 - **None**: do not query ProxyCheck and do not block VPN/proxy traffic
 - **Enforcement**: block suspicious VPN/proxy traffic before it reaches normal app flows
 - **Intelligence**: query ProxyCheck and store the result for fraud scoring without blocking by itself
-
-v0.1.2 hardening to remember:
-
-- trusted proxy handling is stricter
-- forwarded host and HTTPS trust behavior is tighter
-- security-sensitive failures now use more consistent HTTP status handling
 
 ## Email
 
@@ -75,6 +77,8 @@ Use this for:
 - system email templates
 
 The app validates SMTP host and port more aggressively now, including private-address safety checks.
+
+When mail is partly configured but still failing, the admin dashboard can surface **SMTP Failures** instead of only the older "SMTP Missing" style warning.
 
 ## Storage
 
@@ -98,6 +102,12 @@ Use this for:
 - retention windows
 - payout methods
 - Stripe and PayPal settings
+
+Payment gateway readiness is stricter now:
+
+- Stripe is only treated as ready when it is enabled and has a saved secret key
+- PayPal is only treated as ready when it is enabled and has a saved client ID and client secret
+- the PayPal sandbox toggle only switches environment; it does not enable checkout by itself
 
 When rewards are enabled, cron also controls:
 
@@ -151,10 +161,20 @@ Use this for:
 - Nginx completion retention and ingestion limits
 - stream support
 
+This is also where the operator-facing rules behind the shared download-state pages live, including:
+
+- account-required downloads
+- region blocking
+- VPN/proxy enforcement mode effects
+- link-generation and delivery behavior
+- download-page save actions
+
 Current safety rules:
 
 - CDN base URL must be a clean absolute HTTPS origin
 - Nginx completion log path is validated much more strictly
+
+Human-facing download-state pages are now more unified, so blocked, missing, private, and unavailable states stay closer to the normal file page layout and ad behavior.
 
 ## Uploads
 
@@ -168,6 +188,29 @@ Use this for:
 - hide upload popup behavior
 - original filename in URL behavior
 - download-page save actions for free, premium, and admin users
+
+Deduplication now deserves special operator attention:
+
+- it reuses an existing stored object when the uploaded file hash already exists
+- it still creates a separate file record for the user
+- it still counts against that user's storage quota
+
+That means dedup saves backend storage without turning separate user uploads into one shared file record.
+
+## Link Checker
+
+Use this for:
+
+- enabling or disabling the public footer link checker
+- setting the maximum links per check
+- setting the maximum links processed per second per IP
+- allowing or disallowing **Copy To Account** from the checker
+
+The public checker is intentionally narrower and safer than an old-school file-host enumerator:
+
+- non-public or unavailable file states collapse into generic availability results
+- the footer link disappears when the checker is disabled
+- copy-to-account is optional and controlled here
 
 ## Operator habit
 

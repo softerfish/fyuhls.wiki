@@ -61,9 +61,16 @@ Typical items include:
 
 - recent errors
 - overdue automation tasks
-- SMTP missing
+- SMTP missing or failing
 - moderation backlog
 - storage pressure
+- encryption key warnings
+- pending encryption migration items
+- database health or drift notices
+- Cloudflare IP sync warnings
+- leftover setup files
+- aged withdrawal pressure
+- fraud review queue pressure
 
 ### How to read common notices
 
@@ -79,9 +86,41 @@ This means one or more cron-managed tasks are behind schedule. Review the Cron J
 
 This means email delivery is not configured, which affects verification mail, reset mail, and some support flows.
 
+#### SMTP Failures
+
+This means mail settings exist but delivery is still failing often enough to deserve attention.
+
 #### Storage Pressure
 
 This means you should review storage nodes and capacity before users hit failures.
+
+#### Encryption Key
+
+This points to security configuration that needs attention before you treat the install as cleanly migrated.
+
+#### Encryption Migration
+
+This means enterprise encryption still has pending items to migrate.
+
+#### Database Health
+
+This reflects schema drift or database-health warnings that also surface inside Config Hub.
+
+#### Cloudflare IP Sync
+
+This means trusted Cloudflare IP handling may be stale or unsynced.
+
+#### Setup Files Present
+
+This means install or post-install artifacts may still be present and should be reviewed or removed.
+
+#### Aged Withdrawals
+
+This is meant to catch payout work that is sitting too long instead of quietly becoming a support problem.
+
+#### Fraud Review Queue
+
+This means monetized activity is stacking up in manual review and deserves operator attention before withdrawals move forward.
 
 ## What changed today
 

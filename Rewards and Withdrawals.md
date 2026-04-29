@@ -51,6 +51,24 @@ If held rewards or referral balances are not clearing on time, check the cron pa
 - do not approve withdrawals blind when large held balances just cleared
 - verify whether the user balance contains download earnings, premium-sale earnings, referral earnings, or a mix of all three
 
+## User payout defaults
+
+Users can now store a default payout method and payout details from:
+
+- `/settings`
+
+Those saved defaults are then used to prefill the withdrawal request flow on:
+
+- `/rewards`
+
+That means operators should expect payout requests to more often arrive with a consistent saved destination instead of being typed fresh every time.
+
+If a user says the payout modal is blank when they already saved a default method, check:
+
+- their saved account settings
+- the selected payout method
+- whether the rewards page is loading their current saved payout details correctly
+
 ## Related pages
 
 - [Rewards Fraud](Rewards-Fraud)

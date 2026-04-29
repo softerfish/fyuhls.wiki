@@ -4,6 +4,13 @@ The file manager is the main day-to-day workspace for normal users. It is where 
 
 For admins, it is also one of the most important user-facing surfaces to understand, because many support questions start there.
 
+The current account area is more unified than older releases. The main file manager shell now closely matches the surrounding account pages such as:
+
+- Settings
+- Rewards
+- Affiliate
+- Notifications
+
 ## What the file manager is for
 
 Use the file manager to:
@@ -28,12 +35,15 @@ The sidebar is the navigation layer. Depending on configuration and account stat
 - trash
 - rewards and affiliate areas
 - account and settings shortcuts
+- a logged-in **View Plans** upgrade path for free users when paid packages exist
 
 It can also show:
 
 - package information
 - daily download allowance
 - storage quota progress or warning state
+
+If paid packages are configured, **View Plans** now takes the user to a dedicated logged-in plans page instead of dumping them into the first paid package by guesswork.
 
 ### Toolbar
 
@@ -175,6 +185,8 @@ Depending on site rules and package permissions, users may be able to:
 - save a public file into their own account from the download page without re-uploading it
 - switch between public and private
 - use share-field formats from the share/download UI
+
+The public **Link Checker** can also matter here now, because users may validate batches of file links and optionally copy eligible public files into their own account when that feature is enabled by the admin.
 
 If sharing does not behave as expected, check:
 

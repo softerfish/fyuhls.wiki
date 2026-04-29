@@ -9,6 +9,7 @@ Rewards Fraud is the scoring and review layer for monetized download activity.
 - holds or flags earnings
 - supports review and later clearance
 - keeps referral child earnings aligned with the parent earning lifecycle
+- can use stored proxy and network intelligence without necessarily hard-blocking the original visitor
 
 ## What is on the page
 
@@ -52,6 +53,13 @@ Common controls include:
 - downloader verification and linked-account rules
 - hold period and threshold tuning
 
+Important interaction with Security:
+
+- **Enforcement** mode blocks suspicious VPN/proxy traffic at access time
+- **Intelligence** mode stores proxy intelligence for fraud scoring without blocking by itself
+
+That distinction matters because Rewards Fraud can now benefit from stronger proxy and VPN signals even when you do not want to hard-block the user.
+
 ## Background jobs
 
 When rewards are enabled, cron should run:
@@ -88,6 +96,15 @@ In practice, that means:
 - if the parent is cancelled or reversed, the referral child should also be cancelled or reversed
 
 If a pentest or support report shows those states drifting apart, treat it as a payout-integrity issue, not just a reporting bug.
+
+## Receipt and session intelligence
+
+Current fraud scoring can use intelligence stored on:
+
+- the download session when that flow exists
+- the reward receipt itself when the earning path does not have a normal session-backed flow
+
+That matters for faster or more direct reward paths, because fraud scoring should not lose proxy intelligence just because the earning came through a different internal route.
 
 ## Best practice
 

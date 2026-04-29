@@ -48,14 +48,24 @@ What it does:
 - tries to match each URL to a local fyuhls file
 - lets you process checked files only, or all matched files at once
 - disables URLs that do not match a local file or are already removed or pending purge
+- records the file-removal action back into the same request activity stream
 
 Important behavior:
 
 - processing happens inline without a full page refresh
 - the file rows update immediately after success
 - the Activity section is updated live with the removal event
+- the removal reason is stored in a generic compliance-safe way instead of baking the request number into the file-removal reason
 
 Use this when you want the compliance record and the actual file-removal action to stay attached to the same DMCA item.
+
+Practical operator flow:
+
+1. open the DMCA request
+2. verify the target links
+3. process selected files or process all matched files
+4. leave an internal note if anything was skipped or manually reviewed
+5. update the request status after the actual removal step is complete
 
 ## Security and hardening
 
@@ -64,6 +74,8 @@ Public abuse, DMCA, and contact flows are rate-limited more directly now than ol
 Turnstile placement for Contact, Abuse, and DMCA lives under:
 
 - **Config Hub > Security > Captcha**
+
+The Requests inbox itself is meant to keep support, abuse, and DMCA in one place so operators do not need a separate mental model for every incoming queue.
 
 ## Related pages
 
