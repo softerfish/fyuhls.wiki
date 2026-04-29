@@ -39,6 +39,8 @@
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
+- [Stripe Checkout Setup](Stripe-Checkout-Setup)
+- [PayPal Checkout Setup](PayPal-Checkout-Setup)
 - [Requests and Compliance](Requests-and-Compliance)
 
 ### Integrations and extensions

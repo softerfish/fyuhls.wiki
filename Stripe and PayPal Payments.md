@@ -1,46 +1,54 @@
 # Stripe and PayPal Payments
 
-fyuhls supports package checkout and payment gateway configuration from Config Hub.
+fyuhls supports paid package checkout through Stripe and PayPal. Both gateways are configured from:
 
-## Stripe
+- **Admin -> Config Hub -> Monetization**
 
-Set:
+Use these step-by-step pages for the actual setup:
 
-- publishable key
-- secret key
-- webhook secret
+- [Stripe Checkout Setup](Stripe-Checkout-Setup)
+- [PayPal Checkout Setup](PayPal-Checkout-Setup)
 
-## PayPal
+## Important readiness rule
 
-Set:
+A gateway is only considered ready when:
 
-- client ID
-- client secret
-- webhook ID
-- sandbox toggle
+1. the gateway is enabled in Config Hub, and
+2. the required credentials are saved
 
-## Recent notes
+Examples:
 
-- callback and transaction handling are tighter and less trusting
-- payment transitions are safer than older loose state-change behavior
-- completed transactions can now still move into `refunded` or `denied` when the gateway later reports that state
-- premium-sale earnings and any related referral earnings should follow those later gateway transitions instead of staying cleared forever
+- Turning on **Enable PayPal Checkout** without a **Client ID** and **Client Secret** does **not** make PayPal usable.
+- Turning on **Enable Stripe Checkout** without a **Secret Key** does **not** make Stripe usable.
 
-## Monetization interaction
+If a gateway is enabled but not fully configured, checkout will treat it as unavailable.
+
+## What package payments affect
 
 Package payments affect more than just package activation.
 
-Depending on your monetization settings, one completed premium purchase can touch:
+Depending on your monetization settings, one completed premium purchase can also affect:
 
 - the buyer subscription state
-- the uploader PPS earning
-- any downstream referral earning based on that uploader earning
+- uploader PPS earnings
+- referral earnings tied to that PPS earning
 
-That is why refund and denial testing matters. A payment gateway test is not complete until you understand how later transaction-state changes affect the earnings side too.
+That is why refund and denial testing matters. A payment test is not complete until you understand how later gateway-state changes affect the rewards side too.
+
+## Current payment behavior
+
+The current payment flow supports:
+
+- pending transaction creation before redirecting to the gateway
+- Stripe Checkout redirect and success confirmation
+- PayPal server-side order creation, approval redirect, and capture
+- callback and transaction-state handling that can move a completed transaction into `refunded` or `denied` later
+- PPS and related referral reversals when payment state changes require them
 
 ## Best practice
 
-- test sandbox first
-- validate one completed payment end-to-end
-- validate one refunded or denied payment path too if you use monetization
+- test in sandbox first
+- validate one successful payment end-to-end
+- validate one cancelled checkout path
+- if rewards are enabled, validate at least one refunded or denied path too
 - only then move live package traffic onto the gateway
