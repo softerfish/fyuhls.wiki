@@ -7,7 +7,9 @@ fyuhls supports paid package checkout through Stripe and PayPal. Both gateways a
 Use these step-by-step pages for the actual setup:
 
 - [Stripe Checkout Setup](Stripe-Checkout-Setup)
+- [Stripe Test Mode Setup](Stripe-Test-Mode-Setup)
 - [PayPal Checkout Setup](PayPal-Checkout-Setup)
+- [PayPal Sandbox Setup](PayPal-Sandbox-Setup)
 
 ## Important readiness rule
 
@@ -52,3 +54,10 @@ The current payment flow supports:
 - validate one cancelled checkout path
 - if rewards are enabled, validate at least one refunded or denied path too
 - only then move live package traffic onto the gateway
+
+## Fast path for testing
+
+If you are still wiring things up and just want the test credentials and webhook steps:
+
+- use [Stripe Test Mode Setup](Stripe-Test-Mode-Setup) for Stripe
+- use [PayPal Sandbox Setup](PayPal-Sandbox-Setup) for PayPal

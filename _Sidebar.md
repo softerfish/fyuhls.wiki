@@ -40,7 +40,9 @@
 - [Rewards Fraud](Rewards-Fraud)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Stripe Checkout Setup](Stripe-Checkout-Setup)
+- [Stripe Test Mode Setup](Stripe-Test-Mode-Setup)
 - [PayPal Checkout Setup](PayPal-Checkout-Setup)
+- [PayPal Sandbox Setup](PayPal-Sandbox-Setup)
 - [Requests and Compliance](Requests-and-Compliance)
 
 ### Integrations and extensions

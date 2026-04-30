@@ -138,6 +138,7 @@ Usually caused by:
 
 ## Related pages
 
+- [PayPal Sandbox Setup](PayPal-Sandbox-Setup)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Config Hub Reference](Config-Hub-Reference)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)

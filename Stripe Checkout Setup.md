@@ -126,6 +126,7 @@ Make sure your Stripe secret key and webhook configuration both belong to the sa
 
 ## Related pages
 
+- [Stripe Test Mode Setup](Stripe-Test-Mode-Setup)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Config Hub Reference](Config-Hub-Reference)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
