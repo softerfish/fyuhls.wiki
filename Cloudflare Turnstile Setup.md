@@ -11,7 +11,7 @@ Turnstile protects selected public actions without forcing you into a full captc
 - DMCA form
 - gated download flows
 
-In current fyuhls builds, the Security page exposes placements for:
+The Security page exposes placements for:
 
 - login
 - user registration

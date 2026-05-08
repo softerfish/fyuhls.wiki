@@ -12,8 +12,9 @@ ProxyCheck gives fyuhls VPN and proxy intelligence.
 
 1. Add the ProxyCheck API key in Config Hub > Security.
 2. Choose the Protection Mode you want.
-3. Save.
-4. Test with known VPN and non-VPN traffic if possible.
+3. Choose the enforcement scope if you are using blocking mode.
+4. Save.
+5. Test with known VPN and non-VPN traffic if possible.
 
 ## Modes
 
@@ -28,6 +29,11 @@ Important note:
 ## Best practice
 
 If you want richer fraud scoring without aggressively blocking users, start in intelligence mode and review the recorded signals first.
+
+If you do want blocking, decide whether it should apply to:
+
+- all public pages
+- or only download pages
 
 ## Where the signals are used
 

@@ -39,15 +39,15 @@ Human-facing download pages now share more of the same shell and state rendering
 - blocked or protected download states
 - link-expired or session-expired states
 
-## Recent upload and download changes
+## Current behavior highlights
 
 - shared download pages now use a cleaner internal architecture with reusable partials
 - daily limit states and download state pages are more consistent
-- file-manager bulk behavior is better
+- file-manager bulk behavior is stronger and more consistent
 - upload errors are clearer than the older generic failure path
 - local storage now works with the modern multipart uploader instead of failing with the older multipart-support mismatch
 - download/share behavior is more consistent with current page links and share fields
-- download-like blocked or denied pages now stay more aligned with the normal download page layout and ad behavior
+- blocked or denied download states now stay more aligned with the normal download page layout and ad behavior
 - private or missing files can be presented through a more generic unavailable state instead of exposing too much about why a link cannot be used
 
 ## File manager highlights

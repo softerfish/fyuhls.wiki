@@ -157,7 +157,7 @@ Streaming support is separate from standard file downloads. A working stream flo
 Use this order:
 
 1. identify the storage node used by the file
-2. identify that node’s delivery method
+2. identify that node's delivery method
 3. check package rules and guest/account restrictions
 4. check whether CDN redirects are enabled
 5. check whether the file is eligible for the configured path
