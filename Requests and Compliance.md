@@ -1,84 +1,158 @@
 # Requests and Compliance
 
-Requests is the unified inbox for abuse reports, DMCA notices, and general contact messages.
+Requests is the shared admin queue for:
 
-## Main queue types
-
-- abuse reports
-- DMCA reports
+- support tickets
 - contact messages
+- abuse reports
+- DMCA notices
 
-## What is on the page
+It is no longer just a small compliance inbox. Treat it as the main staff queue for inbound support and moderation work.
 
-- top queue filters for **All**, **Archive**, **Contact**, **DMCA**, and **Abuse**
-- a small status filter for narrowing the current queue
-- expandable request rows with full detail, workflow tools, and activity
-- direct reply tools for Contact and DMCA items
-- moderation actions for Abuse items
+## What belongs here
 
-## Operator workflow
+Use Requests when you need to:
 
-- review new requests quickly
-- keep moderation queue counts low
-- use the combined request flow when triaging work
-- preserve notes for sensitive or repeat issues
+- reply to a support ticket
+- answer a contact request
+- review an abuse complaint
+- process a DMCA notice
+- leave staff notes on a queue item
+- change queue status after real review work
 
-Recommended flow:
+## Main queue views
 
-1. filter by request type first
-2. open the item and read the full body or target links
-3. add an internal note before handoff
-4. reply from the request record if the item is Contact or DMCA
-5. change status only after the real review step, not just because the item was opened
+The exact filters can change as the page evolves, but the core mental model is:
 
-## Status behavior
+- open work
+- archived or closed work
+- request type filters
+- status filters
+- text search
+- stale or aging review signals
 
-- **Contact** uses `New`, `Read`, `Replied`, and `Closed`
-- **DMCA** uses `Pending`, `Investigating`, `Resolved`, and `Rejected`
-- **Abuse** uses `Pending`, `Reviewed`, `Action Taken`, and `Dismissed`
-- archive behavior is driven by the final status for that request type
+Use type first, then status, then search if you are narrowing a large queue.
 
-## DMCA file-removal workflow
+## Queue item behavior
 
-DMCA items now include a dedicated **Process Removal of Files** card inside the expanded request view.
+Each item expands into a full working surface with:
 
-What it does:
+- summary details
+- message or request body
+- staff activity
+- notes
+- replies where allowed
+- status controls
 
-- normalizes submitted DMCA target URLs
-- tries to match each URL to a local fyuhls file
-- lets you process checked files only, or all matched files at once
-- disables URLs that do not match a local file or are already removed or pending purge
-- records the file-removal action back into the same request activity stream
+The page is meant to keep the real work attached to the record instead of scattering it into email threads or off-page notes.
+
+## Support tickets
+
+Support tickets now live in this queue alongside the older request types.
 
 Important behavior:
 
-- processing happens inline without a full page refresh
-- the file rows update immediately after success
-- the Activity section is updated live with the removal event
-- the removal reason is stored in a generic compliance-safe way instead of baking the request number into the file-removal reason
+- users access their own ticket history from `/tickets`
+- staff handle replies and internal notes here
+- internal notes stay hidden from the user side
+- waiting-on-user and staff-reply state is part of the ticket workflow
 
-Use this when you want the compliance record and the actual file-removal action to stay attached to the same DMCA item.
+Use support tickets for account, upload, payout, and file-access issues that need conversation, not just one-way review.
 
-Practical operator flow:
+For more detail, see [Tickets](Tickets).
 
-1. open the DMCA request
-2. verify the target links
-3. process selected files or process all matched files
+## Contact requests
+
+Contact requests are the lightest queue type.
+
+Typical flow:
+
+1. open the request
+2. read the context
+3. reply if needed
+4. close it when the exchange is complete
+
+Do not over-process simple contact items. The goal is fast resolution, not extra queue movement.
+
+## Abuse reports
+
+Abuse reports are for trust and moderation review.
+
+Use them to:
+
+- inspect the reported file or link
+- confirm whether the complaint is actionable
+- leave staff notes for repeat actors or edge cases
+- record whether action was taken or dismissed
+
+If a file is removed through abuse action, the user-side deleted history should show it as an admin removal.
+
+## DMCA notices
+
+DMCA requests now support inline file-removal handling from inside the queue item.
+
+That workflow can:
+
+- normalize submitted URLs
+- match them to local files
+- show which matches are actionable
+- process selected matches or all valid matches
+- append the removal event back into the same request activity stream
+
+Recommended flow:
+
+1. review the notice
+2. verify the links
+3. process file removals
 4. leave an internal note if anything was skipped or manually reviewed
-5. update the request status after the actual removal step is complete
+5. update status after the actual removal work is complete
+
+## Status handling
+
+Statuses vary by queue type, but the operating rule is the same:
+
+- do not change status just because the record was opened
+- change it after the real review or reply step happened
+
+That keeps archive, stale-state, and count views meaningful.
+
+## Staff notes
+
+Use notes for:
+
+- handoff context
+- moderation reasoning
+- skipped-link explanations
+- follow-up reminders
+
+Keep notes short and factual. They are for staff continuity, not customer-facing language.
 
 ## Security and hardening
 
-Public abuse, DMCA, and contact flows are rate-limited more directly now than older versions.
+Public Contact, Abuse, DMCA, and support flows depend on:
 
-Turnstile placement for Contact, Abuse, and DMCA lives under:
+- rate limits
+- captcha placement
+- ticket and queue settings
+- healthy email delivery
 
-- **Config Hub > Security > Captcha**
+Those controls live across:
 
-The Requests inbox itself is meant to keep support, abuse, and DMCA in one place so operators do not need a separate mental model for every incoming queue.
+- [Config Hub Reference](Config-Hub-Reference)
+- [Tickets](Tickets)
+- [Email and SMTP](Email-and-SMTP)
+
+## Good operator flow
+
+1. filter by type
+2. read the full item before acting
+3. add a note if the case is sensitive or non-obvious
+4. perform the actual reply or moderation step
+5. update status last
 
 ## Related pages
 
+- [Tickets](Tickets)
 - [Config Hub Reference](Config-Hub-Reference)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
-- [Rewards Fraud](Rewards-Fraud)
+- [Support Center and Support Bundles](Support-Center-and-Support-Bundles)

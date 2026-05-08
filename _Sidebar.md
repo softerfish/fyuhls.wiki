@@ -6,6 +6,7 @@
 
 - [Installation and Deployment](Installation-and-Deployment)
 - [Config Hub Reference](Config-Hub-Reference)
+- [Site Content Editor](Site-Content-Editor)
 - [Admin Dashboard Guide](Admin-Dashboard-Guide)
 - [Cron and Heartbeat](Cron-and-Heartbeat)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
@@ -23,10 +24,12 @@
 - [Uploads and Downloads](Uploads-and-Downloads)
 - [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
 - [File Manager Guide](File-Manager-Guide)
+- [Link Checker](Link-Checker)
 
 ### Accounts and protection
 
 - [Packages](Packages)
+- [Tickets](Tickets)
 - [Email and SMTP](Email-and-SMTP)
 - [Cloudflare Setup](Cloudflare-Setup)
 - [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
@@ -36,6 +39,7 @@
 
 ### Monetization and compliance
 
+- [Creator Rewards](Creator-Rewards)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)

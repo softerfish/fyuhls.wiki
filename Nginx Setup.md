@@ -20,11 +20,11 @@ This page covers the Nginx-specific delivery and logging path for fyuhls.
 - the completion log path matches the path configured in fyuhls
 - the log file is writable by Nginx and readable by the app
 
-## v0.1.2 notes
+## Current operating notes
 
-- the Nginx completion log path is validated much more strictly
+- the Nginx completion log path is validated strictly
 - the example Nginx config includes a `/storage/` deny reminder
-- download diagnostics in System Status now make it easier to see whether traffic is app-controlled, signed-origin, or CDN-eligible
+- System Status helps you see whether traffic is app-controlled, signed-origin, or CDN-eligible
 
 ## Troubleshooting
 

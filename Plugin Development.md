@@ -1,6 +1,6 @@
 # Plugin Development
 
-Plugins extend fyuhls, but they need to stay inside the app’s safety guardrails.
+Plugins extend fyuhls, but they need to stay inside the app's safety guardrails.
 
 ## Key rules
 
@@ -8,9 +8,9 @@ Plugins extend fyuhls, but they need to stay inside the app’s safety guardrail
 - treat ZIP extraction and path handling carefully
 - do not assume the plugin loader will trust arbitrary filesystem targets
 
-## What changed in newer builds
+## Current loader expectations
 
-Plugin autoload and extraction handling are more defensive now, so loose path assumptions that might have worked before are more likely to be blocked.
+Plugin autoload and extraction handling are defensive, so loose path assumptions are more likely to be blocked.
 
 ## Good habits
 

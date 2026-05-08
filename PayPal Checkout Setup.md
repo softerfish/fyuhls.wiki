@@ -102,7 +102,7 @@ Before going live, test:
 3. return into fyuhls after approval
 4. package activation on the user account
 
-If you use PPS or affiliate earnings tied to sales, also validate at least one later adverse payment state in your broader process.
+If you use PPS or Creator Rewards earnings tied to sales, also validate at least one later adverse payment state in your broader process.
 
 ## Common mistakes
 

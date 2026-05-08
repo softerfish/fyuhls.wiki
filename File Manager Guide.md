@@ -1,255 +1,249 @@
 # File Manager Guide
 
-The file manager is the main day-to-day workspace for normal users. It is where they upload, organize, search, share, move, trash, and restore files and folders.
+The file manager is the main account workspace for normal users.
 
-For admins, it is also one of the most important user-facing surfaces to understand, because many support questions start there.
+It is where they:
 
-The current account area is more unified than older releases. The main file manager shell now closely matches the surrounding account pages such as:
+- upload files
+- create folders
+- search and filter their library
+- manage sharing and visibility
+- use Trash
+- review admin-removed file history
+
+For operators, it is one of the most important user-facing pages to understand because many support conversations start there.
+
+## Main account areas around it
+
+The file manager now sits inside a cleaner account shell that also links to:
 
 - Settings
-- Rewards
-- Affiliate
+- Creator Rewards
 - Notifications
+- Tickets
+- Trash
 
-## What the file manager is for
+That means file issues often overlap with account settings, ticket support, or reward state.
 
-Use the file manager to:
+## What the workspace is for
+
+Use the main workspace to:
 
 - upload files and folders
 - create folders
 - move or copy items
+- switch between grid and list views
 - search and filter content
-- switch between list and grid views
-- send items to trash or restore them
-- review storage usage and package bandwidth indicators
+- open sharing actions
+- review storage and bandwidth state
 
-## Main areas of the file manager
+## Main areas of the page
 
 ### Sidebar
 
-The sidebar is the navigation layer. Depending on configuration and account state, it can include:
+The sidebar is the account navigation layer.
 
-- all files
-- recent
-- shared
-- trash
-- rewards and affiliate areas
-- account and settings shortcuts
-- a logged-in **View Plans** upgrade path for free users when paid packages exist
+Depending on site configuration and account state, it can include:
 
-It can also show:
+- All Files
+- Recent
+- Shared
+- Trash
+- Notifications
+- Tickets
+- Creator Rewards
+- Payments
+- Settings
 
-- package information
-- daily download allowance
-- storage quota progress or warning state
+It can also show quota and plan context such as:
 
-If paid packages are configured, **View Plans** now takes the user to a dedicated logged-in plans page instead of dumping them into the first paid package by guesswork.
+- storage usage
+- daily bandwidth state
+- current package or upgrade paths
 
-### Toolbar
+### Workspace header
 
-The toolbar gives fast control over the current view, including:
+The top workspace header is there to orient the user quickly.
 
-- search
-- select-all shortcuts
-- file-only or folder-only selection helpers
-- grid/list toggle
-- up-one-level navigation when inside folders
+It can surface:
+
+- current view name
+- quick actions
+- summary counts
+- latest upload context
+
+Treat it as the "where am I and what can I do next" area.
 
 ### Upload area
 
-The drop zone is the main upload entry point. Users can drag and drop files, browse from disk, and sometimes use remote URL upload.
+The upload area supports the fast everyday path:
 
-### Filter bar
+- Upload Files
+- Remote URL
+- New Folder
 
-The filter bar narrows large libraries by:
+The drag-and-drop target can be expanded when the user wants a larger drop surface.
 
-- item type
+### Filters and search
+
+The filter area is there for large libraries.
+
+Users can narrow by:
+
+- type
 - visibility
 - status
-- extension
-- size
-- date
+- search text
 - sort order
-- folders-first preference
 
-### File grid or list
+The goal is fast recovery of the right file, not browsing the whole account every time.
 
-This is the actual content view. Items can appear in grid view for visual scanning or list view for denser reading.
+### File list or grid
 
-## Grid view vs list view
+The actual file library can be read as:
 
-### Grid view
+- a denser list
+- or a more visual grid
 
-Grid view is best when:
-
-- users want a more visual layout
-- thumbnails or icons matter
-- the library is not too dense
-
-### List view
-
-List view is best when:
-
-- users want denser scanning
-- filenames are long
-- users are comparing metadata more than visuals
-
-If one layout feels wrong, make sure the user knows the toggle is there before treating it as a deeper bug.
+Use list view when filenames and metadata matter more than previews.
 
 ## Upload behavior
 
-Fyuhls can support:
+What users actually experience depends on:
+
+- package limits
+- upload settings
+- storage backend
+- browser or network conditions
+
+fyuhls can support:
 
 - normal browser uploads
 - multipart direct-to-storage uploads
 - remote URL imports
 
-What the user actually experiences depends on:
+If uploads stall or fail, check:
 
 - package limits
-- upload settings
-- configured storage provider
-- browser and network behavior
+- storage health
+- object-storage CORS if applicable
+- cron and background tasks
+- System Status upload diagnostics
 
-If uploads stall or error:
-
-- check package limits
-- check storage health
-- check CORS for object storage
-- check System Status and background jobs
-
-If the user is on Local Storage, remember that the likely failure domain is different from object storage:
-
-- local permissions
-- route availability
-- request size limits
-- multipart temp staging
-
-## Searching and filtering
-
-Important filters:
-
-- **Search** for one file or folder by name
-- **Type** for mixed folders
-- **Visibility** for public vs private review
-- **Status** for active vs processing items
-- **Sort** for newest-first and largest-first review
-
-Saved filters help users who repeatedly rebuild the same view.
-
-## Folder operations
+## Move, copy, and folder behavior
 
 Users can typically:
 
 - create folders
-- open folders
+- rename folders
 - move files into folders
 - move folders into other folders
-- rename folders
-- send folders to trash
+- copy files
+- send items to Trash
 
-If a folder does not appear where expected, first determine whether the user moved it, copied into another location, sent it to trash, or is looking at a filtered view.
+If a user says something vanished, confirm whether they:
 
-## Trash behavior
+- moved it
+- copied it somewhere else
+- filtered it out of view
+- or sent it to Trash
 
-Trash is a soft-delete layer, not immediate destruction.
+## Trash vs admin-removed history
 
-That means:
+This distinction matters now.
 
-- items moved to trash should appear in the Trash view
-- items can usually be restored from trash
-- permanent delete is separate and more destructive
+### Trash
 
-If a user says something disappeared, check Trash before assuming it is gone.
+Trash is the user-controlled soft-delete area.
 
-## Restore behavior
+Use it for:
 
-Items restored from trash return to active state. Depending on workflow, they may need to be moved again afterward if the user expected a different destination.
+- items the user deleted
+- restore actions
+- empty-trash cleanup
 
-## Move and copy
+### Admin Removed File History
 
-The move dialog helps users choose a destination safely. Common destinations include:
+Below Trash, the account now has a separate paginated history for staff removals such as:
 
-- root
-- current folder
-- parent folder
-- recent destinations
+- abuse actions
+- DMCA removals
+- moderation actions
 
-Copy is for duplication. Move is for organization.
+This history is not the same thing as recoverable Trash.
+
+Use it when a user says:
+
+- "I did not delete this"
+- "A file disappeared after a complaint"
+- "Support said a file was removed by staff"
 
 ## Sharing and visibility
 
-Depending on site rules and package permissions, users may be able to:
+Depending on package permissions and current file state, users may be able to:
 
-- copy share links
-- save a public file into their own account from the download page without re-uploading it
+- copy public links
 - switch between public and private
-- use share-field formats from the share/download UI
+- copy eligible public files into their own account
+- use the public Link Checker workflow
 
-The public **Link Checker** can also matter here now, because users may validate batches of file links and optionally copy eligible public files into their own account when that feature is enabled by the admin.
-
-If sharing does not behave as expected, check:
+If a sharing action does not behave as expected, check:
 
 - package entitlements
-- file visibility state
-- whether the item is still processing
+- whether the file is still processing
+- current visibility state
 
-## Quota and usage indicators
+## Quota indicators
 
 The file manager can surface:
 
-- storage quota usage
-- daily download bandwidth remaining
-- near-capacity warning colors
+- storage usage
+- bandwidth usage
+- warning states near a limit
 
-If users report failed uploads or missing upload options, check package storage limits, site storage capacity, and whether the user is over quota.
+If uploads stop working, quota is one of the first things to verify.
 
-## Common support issues
+## Common support questions
 
-### "My file is gone"
+### "My file is missing"
 
 Check:
 
-- current folder
 - search
 - filters
-- trash
-- whether it was copied rather than moved
+- current folder
+- Trash
+- Admin Removed File History
 
 ### "I cannot upload"
 
 Check:
 
 - package limits
-- quota
-- storage-node health
-- object-storage CORS
-- multipart session health and cron
+- storage quota
+- storage backend health
+- upload diagnostics
+- background job health
 
-### "I cannot restore from trash"
-
-Check:
-
-- whether the item is really in Trash
-- whether the action is restore vs move
-- whether the view is filtered in a way that hides the item afterward
-
-### "The file manager is slow"
+### "I cannot restore a file"
 
 Check:
 
-- very large folders
-- browser or device constraints
-- current filters and sort order
-- storage or server health
+- whether it is in Trash
+- whether it was actually admin-removed
+- whether the current view is filtered
 
-## Good habits for operators
+## Good operator habit
 
-- learn the file manager well before troubleshooting user upload complaints
-- treat Trash as the first stop for missing-file reports
-- teach users search and filters before escalating navigation complaints
-- separate file-manager UI issues from storage, package, or cron issues
+- learn the file manager before trying to troubleshoot user complaints
+- check Trash first for missing-file reports
+- check Admin Removed File History next if the user insists they did not delete it
+- separate UI confusion from storage, package, or cron failure
 
-## Short version
+## Related pages
 
-The file manager is the user workspace. If you understand search, filters, trash, move/copy behavior, upload state, and quota warnings, you can solve a large percentage of user-facing support questions quickly.
+- [Packages](Packages)
+- [Uploads and Downloads](Uploads-and-Downloads)
+- [Link Checker](Link-Checker)
+- [Tickets](Tickets)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)

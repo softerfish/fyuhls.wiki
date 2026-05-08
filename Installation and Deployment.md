@@ -1,6 +1,6 @@
 # Installation and Deployment
 
-This page is the practical install guide for fyuhls `v0.1.2`.
+This page is the practical install guide for fyuhls.
 
 ## Base requirements
 
@@ -35,7 +35,7 @@ Example:
 7. Visit `/post_install_check.php`.
 8. Configure cron, storage, email, packages, downloads, uploads, SEO, and security.
 
-## v0.1.2 install behavior
+## Installer behavior to expect
 
 - the installer enforces HTTPS outside local development
 - hidden config targets are restricted to safe absolute `.php` files

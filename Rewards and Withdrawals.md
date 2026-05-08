@@ -1,76 +1,146 @@
 # Rewards and Withdrawals
 
-This page covers the main monetization flow, including download earnings, premium-sale earnings, referral earnings, hold windows, fraud review, and withdrawals.
+This page is the account-side operations guide for the rewards system.
 
-## Rewards controls
+Use it together with:
 
-- enable rewards
-- select supported models
-- set PPD, PPS, Hybrid, and referral percentages
-- configure payout methods
-- set hold windows and retention windows
-- review withdrawal thresholds and supported methods
+- [Creator Rewards](Creator-Rewards) for the public-facing explainer
+- [Config Hub Reference](Config-Hub-Reference) for the admin reward settings
 
-## Monetization model summary
+## What the rewards dashboard is for
 
-- `PPD` pays the uploader for qualifying downloads.
-- `PPS` pays the uploader for attributed premium purchases.
-- `Hybrid` pays both, using the configured mixed percentages instead of the full standalone PPD and PPS values.
-- `Referral` is separate from those models and applies to referred-user earnings according to the site referral rate.
+The rewards dashboard is now payout-first.
 
-Operators should treat those as distinct controls. If the numbers look wrong on the affiliate page or rewards screens, check the Monetization tab first.
+It is where users review:
 
-## Referral and affiliate handling
+- available balance
+- held earnings
+- pending review state
+- paid totals
+- current reward model
+- payout method status
+- payout history
 
-Fyuhls now uses the public user referral flow for account-side referrals and no longer relies on legacy numeric internal referral IDs in the public `?ref=` path.
+## How the dashboard is organized
 
-Important operating points:
+The page now separates money state from analytics.
 
-- referral earnings can be held before clearing
-- the default affiliate hold window is 5 days unless you change it
-- refunded or denied premium transactions should cancel or reverse the related downstream earnings
-- referral reporting should be read as an earning-oriented metric, not just a raw signup count
+Expect to see:
 
-## Operational reality
+- a top summary area
+- payout status
+- earnings breakdown
+- performance detail
+- referral and support context
+- payout history
 
-When rewards are enabled, cron becomes much more important because it handles:
+This makes it easier to answer "can I request payout yet?" before digging into deeper reports.
 
-- queue flushing
-- history rollups
-- fraud score refreshes
-- held earning clearance
-- old fraud-event cleanup
+## Core reward models
 
-If held rewards or referral balances are not clearing on time, check the cron page before assuming the reward engine itself is broken.
+fyuhls supports:
 
-## Withdrawal handling
+- `PPD` for qualifying downloads
+- `PPS` for attributed premium sales
+- `Hybrid` for mixed download and premium earnings
 
-- review pending withdrawals regularly
-- inspect uploader context before approving suspicious requests
-- cross-check rewards fraud when the payout pattern feels off
-- do not approve withdrawals blind when large held balances just cleared
-- verify whether the user balance contains download earnings, premium-sale earnings, referral earnings, or a mix of all three
+Referral commissions are separate from the model itself and may be enabled on top of it.
 
-## User payout defaults
+## Held, pending, cleared, and paid
 
-Users can now store a default payout method and payout details from:
+These states are worth learning because users ask about them often.
 
-- `/settings`
+### Pending review
 
-Those saved defaults are then used to prefill the withdrawal request flow on:
+This means activity is still being evaluated by the current fraud and qualification rules.
 
-- `/rewards`
+### Held
 
-That means operators should expect payout requests to more often arrive with a consistent saved destination instead of being typed fresh every time.
+This means earnings were recognized but are still waiting for the configured hold window or review logic to finish.
 
-If a user says the payout modal is blank when they already saved a default method, check:
+### Cleared
 
-- their saved account settings
+This means the balance is eligible to be requested for payout, subject to payout thresholds and payout details.
+
+### Paid
+
+This means the payout was processed and moved into completed history.
+
+## Payout requests
+
+Before a user can request payout cleanly, they should have:
+
+- a cleared balance
+- a configured payout method
+- saved payout details in Settings
+
+The payout request workflow now expects those saved account details more often than older builds did.
+
+If a payout request looks incomplete, check:
+
+- the user's Settings page
 - the selected payout method
-- whether the rewards page is loading their current saved payout details correctly
+- whether rewards are enabled for that account and package
+
+## Referral earnings
+
+If referrals are enabled:
+
+- referred-user earnings can contribute to the same broader rewards picture
+- referral commissions may also have hold behavior
+- referral activity should be read as earning activity, not just signup count
+
+Use the dashboard to understand whether the user is earning through:
+
+- downloads
+- premium sales
+- referrals
+- or a mix of those
+
+## Operational reality for admins
+
+If balances are not clearing or totals look stale, do not start with the frontend.
+
+Check:
+
+- Monetization settings in Config Hub
+- cron freshness
+- rewards fraud and qualification rules
+- payout thresholds
+
+If a large balance cleared suddenly, review the hold timing before approving a payout blindly.
+
+## Common support questions
+
+### "Why is my balance lower than expected?"
+
+Check:
+
+- pending review state
+- held earnings
+- rejected or filtered traffic
+- whether the user is on the model they think they are on
+
+### "Why can I not request payout?"
+
+Check:
+
+- cleared balance
+- payout minimum
+- payout method
+- saved payout details
+
+### "Why did this payout not go through?"
+
+Check:
+
+- payout history status
+- stored payout details
+- whether the request is pending, approved, paid, or rejected
 
 ## Related pages
 
+- [Creator Rewards](Creator-Rewards)
 - [Rewards Fraud](Rewards-Fraud)
-- [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Config Hub Reference](Config-Hub-Reference)
+- [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)

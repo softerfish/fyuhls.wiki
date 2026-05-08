@@ -1,56 +1,77 @@
 # fyuhls wiki
 
-This wiki is the operator handbook for fyuhls `v0.1.5`.
+This wiki is the operator handbook for fyuhls.
 
 Use it when you need:
 
-- deployment guidance
-- admin-side configuration notes
-- storage and delivery setup help
-- monetization and rewards operations
+- installation and deployment guidance
+- admin-side configuration help
+- storage and delivery setup notes
+- creator rewards and payout operations
 - API and extension references
 
-## Recommended reading order
+## Start here
+
+If you are getting the install ready for the first time, use this order:
 
 1. [Installation and Deployment](Installation-and-Deployment)
 2. [Config Hub Reference](Config-Hub-Reference)
 3. [Storage Nodes](Storage-Nodes)
-4. [Local Storage](Local-Storage)
-5. [Wasabi Setup](Wasabi-Setup)
-6. [Cloudflare R2 Setup](Cloudflare-R2-Setup)
-7. [Backblaze B2 Setup](Backblaze-B2-Setup)
-8. [S3 Compatible Setup](S3-Compatible-Setup)
-9. [Uploads and Downloads](Uploads-and-Downloads)
-10. [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
-11. [File Manager Guide](File-Manager-Guide)
-12. [Admin Dashboard Guide](Admin-Dashboard-Guide)
-13. [Cron and Heartbeat](Cron-and-Heartbeat)
-14. [System Status and Diagnostics](System-Status-and-Diagnostics)
-15. [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
-16. [Email and SMTP](Email-and-SMTP)
-17. [Packages](Packages)
-18. [Nginx Setup](Nginx-Setup)
-19. [Cloudflare Setup](Cloudflare-Setup)
-20. [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
-21. [ProxyCheck Setup](ProxyCheck-Setup)
-22. [Rewards and Withdrawals](Rewards-and-Withdrawals)
-23. [Rewards Fraud](Rewards-Fraud)
-24. [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
-25. [Requests and Compliance](Requests-and-Compliance)
-26. [Two-Factor Auth](Two-Factor-Auth)
-27. [Public API](Public-API)
-28. [Plugin Development](Plugin-Development)
-29. [Theme Overrides and Branding](Theme-Overrides-and-Branding)
-30. [Demo Mode and Demo Admin](Demo-Mode-and-Demo-Admin)
+4. [Uploads and Downloads](Uploads-and-Downloads)
+5. [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+6. [System Status and Diagnostics](System-Status-and-Diagnostics)
+7. [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 
-## What changed in v0.1.5
+## Common paths
 
-- account-facing pages such as the file manager, settings, rewards, and affiliate views now share a more consistent shell and sidebar structure
-- human-facing download-state pages now use a shared rendering path, which makes ad placement and blocked-state behavior more consistent
-- VPN and proxy protection now supports three clear modes: `None`, `Enforcement`, and `Intelligence`
-- the Requests inbox now includes in-place DMCA file-removal processing with live activity updates
-- Rewards Fraud now has stronger proxy/VPN intelligence guidance and a clearer manual review flow
-- storage, cron, and admin workflow pages are more internally consistent with the current admin surface
+### I am launching a new site
+
+- [Installation and Deployment](Installation-and-Deployment)
+- [Config Hub Reference](Config-Hub-Reference)
+- [Email and SMTP](Email-and-SMTP)
+- [Cloudflare Setup](Cloudflare-Setup)
+- [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
+- [ProxyCheck Setup](ProxyCheck-Setup)
+
+### I am setting up storage and delivery
+
+- [Storage Nodes](Storage-Nodes)
+- [Local Storage](Local-Storage)
+- [Wasabi Setup](Wasabi-Setup)
+- [Cloudflare R2 Setup](Cloudflare-R2-Setup)
+- [Backblaze B2 Setup](Backblaze-B2-Setup)
+- [S3 Compatible Setup](S3-Compatible-Setup)
+- [Nginx Setup](Nginx-Setup)
+- [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+
+### I need to understand the user-facing workspace
+
+- [File Manager Guide](File-Manager-Guide)
+- [Packages](Packages)
+- [Link Checker](Link-Checker)
+- [Tickets](Tickets)
+
+### I am working on monetization and payouts
+
+- [Creator Rewards](Creator-Rewards)
+- [Rewards and Withdrawals](Rewards-and-Withdrawals)
+- [Rewards Fraud](Rewards-Fraud)
+- [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
+- [Requests and Compliance](Requests-and-Compliance)
+
+### I need operational diagnostics
+
+- [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [Cron and Heartbeat](Cron-and-Heartbeat)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
+
+### I need developer or customization docs
+
+- [Public API](Public-API)
+- [Plugin Development](Plugin-Development)
+- [Theme Overrides and Branding](Theme-Overrides-and-Branding)
+- [Site Content Editor](Site-Content-Editor)
 
 ## Page map
 
@@ -58,6 +79,7 @@ Use it when you need:
 
 - [Installation and Deployment](Installation-and-Deployment)
 - [Config Hub Reference](Config-Hub-Reference)
+- [Site Content Editor](Site-Content-Editor)
 - [Admin Dashboard Guide](Admin-Dashboard-Guide)
 - [Cron and Heartbeat](Cron-and-Heartbeat)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
@@ -75,42 +97,47 @@ Use it when you need:
 - [Uploads and Downloads](Uploads-and-Downloads)
 - [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
 - [File Manager Guide](File-Manager-Guide)
+- [Link Checker](Link-Checker)
 
 ### Accounts and protection
 
 - [Packages](Packages)
-- [Two-Factor Auth](Two-Factor-Auth)
-- [Demo Mode and Demo Admin](Demo-Mode-and-Demo-Admin)
+- [Tickets](Tickets)
+- [Email and SMTP](Email-and-SMTP)
 - [Cloudflare Setup](Cloudflare-Setup)
 - [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
 - [ProxyCheck Setup](ProxyCheck-Setup)
+- [Two-Factor Auth](Two-Factor-Auth)
+- [Demo Mode and Demo Admin](Demo-Mode-and-Demo-Admin)
 
 ### Monetization and compliance
 
+- [Creator Rewards](Creator-Rewards)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
+- [Stripe Checkout Setup](Stripe-Checkout-Setup)
+- [Stripe Test Mode Setup](Stripe-Test-Mode-Setup)
+- [PayPal Checkout Setup](PayPal-Checkout-Setup)
+- [PayPal Sandbox Setup](PayPal-Sandbox-Setup)
 - [Requests and Compliance](Requests-and-Compliance)
 
 ### Integrations and extensions
 
-- [Email and SMTP](Email-and-SMTP)
 - [Public API](Public-API)
 - [Plugin Development](Plugin-Development)
 - [Theme Overrides and Branding](Theme-Overrides-and-Branding)
 
-## Maintenance rule
+## Documentation habit
 
-When a product behavior changes, update these together:
+When product behavior changes, update these together:
 
 1. the relevant in-app admin guide
 2. the matching wiki page
-3. the public docs or API docs if installers, owners, or developers are affected
+3. the README or public docs if operators, uploaders, or developers are affected
 
-## Documentation habit
-
-If you are checking whether a wiki page is still current, compare it against:
+When you are checking whether a wiki page is still current, compare it against:
 
 - the matching admin page
 - **Admin > Docs**
-- the current README and changelog for broader operator-facing behavior changes
+- the current README and changelog for broader operator-facing changes

@@ -23,11 +23,11 @@ The page also shows quick queue stats such as:
 - sent in the last 24 hours
 - failed attempts
 
-## v0.1.2 notes
+## Current operating notes
 
-- SMTP host validation is stricter
+- SMTP host validation is intentionally strict
 - unsafe private or loopback targets are rejected
-- you should use the email config page for SMTP issues, not the support page
+- SMTP issues should be worked from the Email page and System Status, not from support tools
 
 ## Best practice
 

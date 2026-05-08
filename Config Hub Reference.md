@@ -1,8 +1,8 @@
 # Config Hub Reference
 
-Config Hub is the main settings surface for fyuhls.
+Config Hub is the main settings surface for fyuhls. It is where you shape how the site behaves without touching code or theme overrides.
 
-Tabs:
+Current tabs:
 
 - General
 - Security
@@ -14,6 +14,14 @@ Tabs:
 - Downloads
 - Uploads
 - Link Checker
+- Tickets
+
+## How to use Config Hub well
+
+- save one area at a time
+- test the matching user flow right after the save
+- if the setting touches storage, downloads, rewards, or email, check **System Status** after the change
+- if a setting changes queue behavior or automation, also check **Cron and Heartbeat**
 
 ## General
 
@@ -28,10 +36,10 @@ Use this for:
 - FFmpeg path and enablement
 - demo mode
 
-Notes:
+Good operator habit:
 
-- maintenance mode still respects the revalidated admin auth path
-- demo mode is designed for controlled read-only walkthroughs, not normal operations
+- treat General as the public-site baseline, not a dump for one-off fixes
+- if a behavior feels specific to uploads, downloads, or rewards, change it in the matching tab instead
 
 ## Security
 
@@ -42,28 +50,27 @@ Use this for:
 - Cloudflare trust behavior
 - Turnstile and captcha placements
 - rate limits
-- 2FA policy
+- two-factor authentication policy
 - database drift and schema health visibility
 
 Current structure to remember:
 
-- **Identity & VPN** holds Protection Mode, ProxyCheck key, whitelist, and login or registration rate limits
+- **Identity & VPN** holds protection mode, ProxyCheck key, whitelist, and login or registration rate limits
 - **Two-Factor Authentication** is saved separately inside the Security area
 - **Captcha** stores Turnstile keys and placements
 - **Cloudflare** handles trusted-header behavior and IP-range sync
 - **Migration** and **Database Health** are action areas, not normal settings forms
 
-The Security area can now also surface migration and database-health notices into:
-
-- the **Security** tab badge
-- the main **Config Hub** sidebar notice
-- **Attention Needed** on the admin dashboard
-
 Protection Mode now has three clear states:
 
-- **None**: do not query ProxyCheck and do not block VPN/proxy traffic
-- **Enforcement**: block suspicious VPN/proxy traffic before it reaches normal app flows
+- **None**: do not query ProxyCheck and do not block VPN or proxy traffic
+- **Enforcement**: block suspicious VPN or proxy traffic before it reaches normal app flows
 - **Intelligence**: query ProxyCheck and store the result for fraud scoring without blocking by itself
+
+VPN/proxy scope matters too:
+
+- you can apply enforcement across all public pages
+- or only on download pages if that better fits your site
 
 ## Email
 
@@ -71,14 +78,15 @@ Use this for:
 
 - SMTP host, port, auth, and encryption mode
 - sender address
-- email rate limit
-- SMTP test connection
-- test email sending
+- send-test actions
 - system email templates
+- support and ticket notification behavior
 
-The app validates SMTP host and port more aggressively now, including private-address safety checks.
+Current operator reality:
 
-When mail is partly configured but still failing, the admin dashboard can surface **SMTP Failures** instead of only the older "SMTP Missing" style warning.
+- SMTP host and port are validated more strictly than older releases
+- the admin Email tab includes both transport setup and editable system templates
+- ticket events, email-change confirmation, password resets, and transactional flows all depend on this area being healthy
 
 ## Storage
 
@@ -86,36 +94,28 @@ Use this for:
 
 - server inventory
 - active and read-only status
-- capacity planning
 - migration entry points
 - provider-specific setup notes
+- browser-upload CORS reminders for object storage
 
-Detailed operational guidance lives in [Storage Nodes](Storage-Nodes).
+Detailed storage operations still live in [Storage Nodes](Storage-Nodes).
 
 ## Monetization
 
 Use this for:
 
-- rewards enablement
-- affiliate enablement
+- creator rewards enablement
+- referral enablement
 - PPD and PPS model settings
-- retention windows
+- hybrid behavior
 - payout methods
+- anti-abuse rules
 - Stripe and PayPal settings
 
-Payment gateway readiness is stricter now:
+Important practical point:
 
-- Stripe is only treated as ready when it is enabled and has a saved secret key
-- PayPal is only treated as ready when it is enabled and has a saved client ID and client secret
-- the PayPal sandbox toggle only switches environment; it does not enable checkout by itself
-
-When rewards are enabled, cron also controls:
-
-- reward queue flush
-- reward rollup
-- fraud scoring
-- held-earnings clearance
-- fraud event cleanup
+- if Creator Rewards screens look wrong, check Monetization before assuming the frontend is wrong
+- if payout timing feels wrong, check both Monetization and Cron
 
 ## SEO
 
@@ -128,10 +128,10 @@ Use this for:
 - verification tags
 - custom head code
 
-Current behavior:
+This area now sits next to the public Site Content flow rather than replacing it:
 
-- the app uses a more trustworthy base URL path than older host-derived fallbacks
-- internal page indexing controls are stronger
+- **SEO** shapes search-facing metadata
+- **Site Content** shapes public copy and messaging
 
 ## Cron
 
@@ -145,8 +145,8 @@ Use this for:
 If a task shows `Never`, check:
 
 - whether the cron command path is correct
-- whether the code deployed to the cron path matches the live install
-- whether the feature gate for that task is enabled
+- whether the deployed code path matches the live install
+- whether the task is gated by a feature that is actually enabled
 
 ## Downloads
 
@@ -158,23 +158,14 @@ Use this for:
 - remote URL background processing
 - CDN redirect behavior
 - Nginx completion log path
-- Nginx completion retention and ingestion limits
 - stream support
 
 This is also where the operator-facing rules behind the shared download-state pages live, including:
 
-- account-required downloads
-- region blocking
-- VPN/proxy enforcement mode effects
+- blocked or unavailable page behavior
+- VPN/proxy enforcement effects
 - link-generation and delivery behavior
-- download-page save actions
-
-Current safety rules:
-
-- CDN base URL must be a clean absolute HTTPS origin
-- Nginx completion log path is validated much more strictly
-
-Human-facing download-state pages are now more unified, so blocked, missing, private, and unavailable states stay closer to the normal file page layout and ad behavior.
+- guest, free-user, and premium download rules
 
 ## Uploads
 
@@ -182,20 +173,16 @@ Use this for:
 
 - allowed extensions
 - concurrent upload behavior
-- chunking
 - duplicate detection
 - guest upload rules
-- hide upload popup behavior
 - original filename in URL behavior
-- download-page save actions for free, premium, and admin users
+- browser upload presentation options
 
-Deduplication now deserves special operator attention:
+Deduplication still deserves operator attention:
 
 - it reuses an existing stored object when the uploaded file hash already exists
-- it still creates a separate file record for the user
-- it still counts against that user's storage quota
-
-That means dedup saves backend storage without turning separate user uploads into one shared file record.
+- it still creates a separate file record for the uploader
+- it still counts against that uploader's quota
 
 ## Link Checker
 
@@ -203,19 +190,30 @@ Use this for:
 
 - enabling or disabling the public footer link checker
 - setting the maximum links per check
-- setting the maximum links processed per second per IP
-- allowing or disallowing **Copy To Account** from the checker
+- setting the rate limit per IP
+- allowing or disallowing **Copy To Account** from checker results
 
-The public checker is intentionally narrower and safer than an old-school file-host enumerator:
+This area controls a public tool, so test the real guest flow after changes.
 
-- non-public or unavailable file states collapse into generic availability results
-- the footer link disappears when the checker is disabled
-- copy-to-account is optional and controlled here
+## Tickets
 
-## Operator habit
+Use this for:
 
-When changing Config Hub settings:
+- support inbox behavior
+- staff-reply notifications
+- close notifications
+- waiting-on-user reminders
+- rate limits for support tickets
+- public request rate limits for Contact, Abuse, and DMCA
 
-- save one category at a time
-- test the related user flow immediately
-- if the setting affects storage, downloads, rewards, or email, check cron and status after the change
+This tab controls the behavior around both:
+
+- the user-facing **Tickets** area
+- the admin-side shared queue in **Requests**
+
+## Related pages
+
+- [Tickets](Tickets)
+- [Site Content Editor](Site-Content-Editor)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Requests and Compliance](Requests-and-Compliance)

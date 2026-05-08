@@ -24,11 +24,11 @@ Several systems depend on correct client IP restoration:
 - rewards fraud scoring
 - country and network signals
 
-## v0.1.2 notes
+## Current operating notes
 
-- forwarded host and proxy trust handling is stricter
-- secure-cookie and trusted HTTPS behavior are safer
-- URL generation for password resets, verification links, and other signed/public flows is less willing to trust arbitrary request headers
+- forwarded host and proxy trust handling is intentionally strict
+- secure-cookie and trusted HTTPS behavior depend on real proxy trust, not guessed request state
+- URL generation for password resets, verification links, and other signed or public flows depends on correct base URL and trusted-header handling
 
 ## Recommended checks
 
