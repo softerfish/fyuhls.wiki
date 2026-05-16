@@ -8,9 +8,11 @@
 - [Config Hub Reference](Config-Hub-Reference)
 - [Site Content Editor](Site-Content-Editor)
 - [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [Scaling Guide](Scaling-Guide)
 - [Cron and Heartbeat](Cron-and-Heartbeat)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
+- [Staff Permissions and Activity](Staff-Permissions-and-Activity)
 
 ### Storage and delivery
 
@@ -40,6 +42,7 @@
 ### Monetization and compliance
 
 - [Creator Rewards](Creator-Rewards)
+- [Bonus Offers](Bonus-Offers)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)

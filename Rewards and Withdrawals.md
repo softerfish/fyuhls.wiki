@@ -9,7 +9,7 @@ Use it together with:
 
 ## What the rewards dashboard is for
 
-The rewards dashboard is now payout-first.
+The rewards dashboard is now payout-first and much more explicit about what stage a user is in.
 
 It is where users review:
 
@@ -19,6 +19,9 @@ It is where users review:
 - paid totals
 - current reward model
 - payout method status
+- payout readiness
+- active promotions and bonus history
+- recent cleared-performance trends
 - payout history
 
 ## How the dashboard is organized
@@ -28,11 +31,16 @@ The page now separates money state from analytics.
 Expect to see:
 
 - a top summary area
+- a "What happens next" timeline
 - payout status
+- a payout readiness checklist
 - earnings breakdown
 - performance detail
+- held/review guidance
+- active promotions
 - referral and support context
 - payout history
+- bonus history
 
 This makes it easier to answer "can I request payout yet?" before digging into deeper reports.
 
@@ -71,10 +79,17 @@ This means the payout was processed and moved into completed history.
 Before a user can request payout cleanly, they should have:
 
 - a cleared balance
-- a configured payout method
+- a currently supported saved payout method
 - saved payout details in Settings
+- no payout already pending or approved
 
-The payout request workflow now expects those saved account details more often than older builds did.
+The payout request workflow now uses the saved payout destination from the account settings instead of trusting a one-off override in the request modal.
+
+Current security posture also matters here:
+
+- changing payout details requires the current password
+- requesting payout requires the current password
+- those step-up checks are rate-limited
 
 If a payout request looks incomplete, check:
 
@@ -119,6 +134,7 @@ Check:
 - pending review state
 - held earnings
 - rejected or filtered traffic
+- whether a bonus offer is still pending review instead of already credited
 - whether the user is on the model they think they are on
 
 ### "Why can I not request payout?"
@@ -127,8 +143,9 @@ Check:
 
 - cleared balance
 - payout minimum
-- payout method
+- whether the saved payout method is still enabled by the site
 - saved payout details
+- whether another payout request is already pending
 
 ### "Why did this payout not go through?"
 
@@ -140,6 +157,7 @@ Check:
 
 ## Related pages
 
+- [Bonus Offers](Bonus-Offers)
 - [Creator Rewards](Creator-Rewards)
 - [Rewards Fraud](Rewards-Fraud)
 - [Config Hub Reference](Config-Hub-Reference)

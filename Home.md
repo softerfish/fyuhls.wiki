@@ -8,6 +8,9 @@ Use it when you need:
 - admin-side configuration help
 - storage and delivery setup notes
 - creator rewards and payout operations
+- promotions and bonus-offer operations
+- staff permissions and activity review
+- scaling and delivery tradeoff guidance
 - API and extension references
 
 ## Start here
@@ -19,8 +22,9 @@ If you are getting the install ready for the first time, use this order:
 3. [Storage Nodes](Storage-Nodes)
 4. [Uploads and Downloads](Uploads-and-Downloads)
 5. [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
-6. [System Status and Diagnostics](System-Status-and-Diagnostics)
-7. [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
+6. [Scaling Guide](Scaling-Guide)
+7. [System Status and Diagnostics](System-Status-and-Diagnostics)
+8. [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 
 ## Common paths
 
@@ -32,6 +36,7 @@ If you are getting the install ready for the first time, use this order:
 - [Cloudflare Setup](Cloudflare-Setup)
 - [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
 - [ProxyCheck Setup](ProxyCheck-Setup)
+- [Two-Factor Auth](Two-Factor-Auth)
 
 ### I am setting up storage and delivery
 
@@ -43,6 +48,7 @@ If you are getting the install ready for the first time, use this order:
 - [S3 Compatible Setup](S3-Compatible-Setup)
 - [Nginx Setup](Nginx-Setup)
 - [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+- [Scaling Guide](Scaling-Guide)
 
 ### I need to understand the user-facing workspace
 
@@ -50,10 +56,12 @@ If you are getting the install ready for the first time, use this order:
 - [Packages](Packages)
 - [Link Checker](Link-Checker)
 - [Tickets](Tickets)
+- [Bonus Offers](Bonus-Offers)
 
 ### I am working on monetization and payouts
 
 - [Creator Rewards](Creator-Rewards)
+- [Bonus Offers](Bonus-Offers)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
@@ -62,9 +70,11 @@ If you are getting the install ready for the first time, use this order:
 ### I need operational diagnostics
 
 - [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [Scaling Guide](Scaling-Guide)
 - [Cron and Heartbeat](Cron-and-Heartbeat)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
+- [Staff Permissions and Activity](Staff-Permissions-and-Activity)
 
 ### I need developer or customization docs
 
@@ -81,9 +91,11 @@ If you are getting the install ready for the first time, use this order:
 - [Config Hub Reference](Config-Hub-Reference)
 - [Site Content Editor](Site-Content-Editor)
 - [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [Scaling Guide](Scaling-Guide)
 - [Cron and Heartbeat](Cron-and-Heartbeat)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
+- [Staff Permissions and Activity](Staff-Permissions-and-Activity)
 
 ### Storage and delivery
 
@@ -113,6 +125,7 @@ If you are getting the install ready for the first time, use this order:
 ### Monetization and compliance
 
 - [Creator Rewards](Creator-Rewards)
+- [Bonus Offers](Bonus-Offers)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
@@ -135,6 +148,7 @@ When product behavior changes, update these together:
 1. the relevant in-app admin guide
 2. the matching wiki page
 3. the README or public docs if operators, uploaders, or developers are affected
+4. the sidebar or Home page if you added a new operator surface
 
 When you are checking whether a wiki page is still current, compare it against:
 

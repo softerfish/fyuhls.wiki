@@ -9,6 +9,7 @@ Rewards Fraud is the scoring and review layer for monetized download activity.
 - holds or flags earnings
 - supports review and later clearance
 - keeps referral child earnings aligned with the parent earning lifecycle
+- keeps bonus-offer review and credited rewards aligned with the same broader wallet rules
 - can use stored proxy and network intelligence without necessarily hard-blocking the original visitor
 
 ## What is on the page
@@ -52,6 +53,7 @@ Common controls include:
 - ASN and network classification
 - downloader verification and linked-account rules
 - hold period and threshold tuning
+- bonus review interactions when promotions flow into rewards
 
 Important interaction with Security:
 
@@ -96,6 +98,18 @@ In practice, that means:
 - if the parent is cancelled or reversed, the referral child should also be cancelled or reversed
 
 If a pentest or support report shows those states drifting apart, treat it as a payout-integrity issue, not just a reporting bug.
+
+## Bonus-offer interaction
+
+Bonus Offers are a separate promotion system, but credited bonus money still lands in the same rewards ledger users later withdraw from.
+
+That means fraud and payout review should still ask:
+
+- did the normal qualifying activity look legitimate
+- did the bonus offer auto-credit safely
+- does a pending-review promotion need staff approval before it should count as withdrawable value
+
+Use bonus review and rewards review together when a user is earning unusually fast through campaign traffic.
 
 ## Receipt and session intelligence
 

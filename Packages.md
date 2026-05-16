@@ -17,12 +17,14 @@ Typical package settings include:
 
 - storage limits
 - upload size limits
+- concurrent upload and download limits
 - daily bandwidth limits
 - remote URL upload access
 - private or public sharing behavior
 - monetization permissions
 - ads or premium upgrade visibility
 - checkout availability
+- accepted file-type rules
 
 ## Why packages matter so much
 
@@ -32,6 +34,7 @@ A package can influence:
 
 - whether uploads are allowed at all
 - how large an upload can be
+- how many uploads or downloads can be active at once
 - whether the user can earn through Creator Rewards
 - whether a file can be public
 - what download rules apply
@@ -54,7 +57,9 @@ Package-level upload behavior can shape:
 - max upload size
 - total storage allocation
 - whether remote URL import is allowed
+- concurrent upload pressure
 - how quickly a user hits quota
+- what file types are accepted for that package
 
 When testing a package, always try at least:
 
@@ -80,6 +85,7 @@ Packages often gate whether a user can participate in Creator Rewards.
 Depending on your rules, a package may influence:
 
 - PPD, PPS, or Hybrid eligibility
+- whether rewards are enabled for that account at all
 - ad exposure
 - premium upgrade prompts
 - creator-side earning expectations
@@ -104,6 +110,13 @@ Treat package limits and site-wide upload rules as a combined system.
 Packages do not replace the site-wide VPN or proxy controls.
 
 Those are still governed through Config Hub and Security settings.
+
+Packages also do not replace broader monetization or protection switches like:
+
+- AdBlock behavior
+- VPN/proxy enforcement
+- proxy intelligence mode
+- site-wide download protection
 
 If download access changes after a proxy policy update, check:
 
@@ -142,3 +155,4 @@ If you are making a risky change, test on a non-critical package first.
 - [Uploads and Downloads](Uploads-and-Downloads)
 - [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
 - [Creator Rewards](Creator-Rewards)
+- [Bonus Offers](Bonus-Offers)

@@ -48,10 +48,12 @@ Use this for:
 - encryption notices and migration visibility
 - VPN and proxy handling
 - Cloudflare trust behavior
+- local reverse-proxy trust behavior
 - Turnstile and captcha placements
 - rate limits
 - two-factor authentication policy
 - database drift and schema health visibility
+- sensitive-action step-up protection behavior
 
 Current structure to remember:
 
@@ -59,6 +61,7 @@ Current structure to remember:
 - **Two-Factor Authentication** is saved separately inside the Security area
 - **Captcha** stores Turnstile keys and placements
 - **Cloudflare** handles trusted-header behavior and IP-range sync
+- **Local Reverse Proxy Headers** is the safer way to trust loopback or same-host proxy forwarding when you actually use it
 - **Migration** and **Database Health** are action areas, not normal settings forms
 
 Protection Mode now has three clear states:
@@ -71,6 +74,12 @@ VPN/proxy scope matters too:
 
 - you can apply enforcement across all public pages
 - or only on download pages if that better fits your site
+
+Practical security habit:
+
+- leave Cloudflare and local proxy trust off unless your deployment really uses them
+- test the real visitor IP in logs or diagnostics after any proxy-trust change
+- treat two-factor throttles and sensitive-action password checks as part of the same broader account-hardening story
 
 ## Email
 
@@ -106,6 +115,7 @@ Use this for:
 
 - creator rewards enablement
 - referral enablement
+- bonus offers and promotions
 - PPD and PPS model settings
 - hybrid behavior
 - payout methods
@@ -116,6 +126,16 @@ Important practical point:
 
 - if Creator Rewards screens look wrong, check Monetization before assuming the frontend is wrong
 - if payout timing feels wrong, check both Monetization and Cron
+- if active promotions, bonus awards, or bonus review state look wrong, check the Bonus Offers pane here before assuming the rewards dashboard is stale
+
+Bonus Offers now live as a first-class monetization workflow. Use them for:
+
+- milestone promotions
+- limited-time campaigns
+- referral-style campaigns
+- weekday- or timezone-aware offers
+- auto-credit vs pending-review bonus behavior
+- public promotion visibility and announcement controls
 
 ## SEO
 
@@ -159,6 +179,7 @@ Use this for:
 - CDN redirect behavior
 - Nginx completion log path
 - stream support
+- delivery choices that affect whether Fyuhls stays involved longer during downloads
 
 This is also where the operator-facing rules behind the shared download-state pages live, including:
 
@@ -176,6 +197,7 @@ Use this for:
 - duplicate detection
 - guest upload rules
 - original filename in URL behavior
+- replace-file-in-place behavior
 - browser upload presentation options
 
 Deduplication still deserves operator attention:
@@ -183,6 +205,11 @@ Deduplication still deserves operator attention:
 - it reuses an existing stored object when the uploaded file hash already exists
 - it still creates a separate file record for the uploader
 - it still counts against that uploader's quota
+
+Replace File In Place deserves operator judgment too:
+
+- it is mainly recommended for single-uploader or tightly controlled installs
+- on open multi-uploader sites, a trusted public URL can keep the same link while the underlying file is changed later
 
 ## Link Checker
 
@@ -213,6 +240,9 @@ This tab controls the behavior around both:
 
 ## Related pages
 
+- [Bonus Offers](Bonus-Offers)
+- [Scaling Guide](Scaling-Guide)
+- [Staff Permissions and Activity](Staff-Permissions-and-Activity)
 - [Tickets](Tickets)
 - [Site Content Editor](Site-Content-Editor)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)

@@ -12,6 +12,7 @@ Use the dashboard to:
 
 - spot health problems early
 - notice growth and storage pressure
+- notice payout, fraud-review, and moderation pressure before users complain
 - jump into the correct admin page quickly
 - understand what changed today without scanning the whole platform
 
@@ -71,6 +72,7 @@ Typical items include:
 - leftover setup files
 - aged withdrawal pressure
 - fraud review queue pressure
+- bonus review pressure
 
 ### How to read common notices
 
@@ -121,6 +123,10 @@ This is meant to catch payout work that is sitting too long instead of quietly b
 #### Fraud Review Queue
 
 This means monetized activity is stacking up in manual review and deserves operator attention before withdrawals move forward.
+
+#### Bonus Review Queue
+
+This means one or more bonus-offer awards are still waiting for approval. Review them before users assume a promotion has already credited.
 
 ## What changed today
 
@@ -188,6 +194,7 @@ Use them to stay ahead of:
 - compliance backlog
 - moderation delay
 - unanswered staff workflows
+- staff workload patterns that may deserve a look in **Staff Activity**
 
 ## Clickable metrics
 
@@ -199,6 +206,7 @@ Examples:
 - SMTP missing -> email configuration
 - overdue tasks -> cron configuration
 - storage pressure -> file-server management
+- fraud or bonus review pressure -> the matching rewards or monetization review queue
 
 The dashboard should help you jump straight to the page that can actually fix the problem.
 

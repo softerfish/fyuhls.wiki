@@ -8,6 +8,7 @@ It is the place to answer:
 - whether updates are pending
 - whether uploads or downloads are drifting out of line
 - whether cron, storage, or delivery problems are starting to affect users
+- whether update, queue, or delivery drift is becoming an operator risk
 
 ## How the page is organized
 
@@ -125,10 +126,12 @@ Use this section when users report:
 This area helps you understand whether the site is currently favoring:
 
 - app-controlled delivery
-- signed-origin delivery
+- storage- or CDN-led delivery after Fyuhls approves the request
 - CDN-backed public delivery
 
 That matters for support, monetization, and abuse-sensitive workflows.
+
+If you need the plain-language tradeoff view instead of the deep diagnostics view, use [Scaling Guide](Scaling-Guide) alongside this page.
 
 ## Support Diagnostics
 
@@ -167,5 +170,6 @@ If logs are too noisy, fix the underlying issue instead of using the page as a l
 
 - [Cron and Heartbeat](Cron-and-Heartbeat)
 - [Config Hub Reference](Config-Hub-Reference)
+- [Scaling Guide](Scaling-Guide)
 - [Storage Nodes](Storage-Nodes)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
