@@ -30,6 +30,7 @@
 
 ### Accounts and protection
 
+- [Users](Users)
 - [Packages](Packages)
 - [Tickets](Tickets)
 - [Email and SMTP](Email-and-SMTP)

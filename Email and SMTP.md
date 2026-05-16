@@ -2,6 +2,8 @@
 
 Use this page for outbound email setup and troubleshooting.
 
+It is the operator bridge between public account flows and reliable delivery. If email is unhealthy, users feel it in verification, password reset, support, and some rewards or promotion notifications.
+
 ## In fyuhls
 
 Config Hub > Email handles:
@@ -60,5 +62,13 @@ Use them for:
 - package and storage warnings
 - security alerts
 - withdrawal status updates
+- bonus-offer promotion and credit events
 - contact and DMCA responders
 - admin notification messages
+
+## Related pages
+
+- [Config Hub Reference](Config-Hub-Reference)
+- [Tickets](Tickets)
+- [Bonus Offers](Bonus-Offers)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)

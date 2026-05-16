@@ -134,3 +134,9 @@ This matters because demo mode reduces exposure, but it should still be treated 
 If you want to train a new admin before giving them real production access, this is exactly the kind of feature demo mode is for.
 
 Use it to teach the platform first, then grant real responsibility later.
+
+## Related pages
+
+- [Users](Users)
+- [Staff Permissions and Activity](Staff-Permissions-and-Activity)
+- [Config Hub Reference](Config-Hub-Reference)

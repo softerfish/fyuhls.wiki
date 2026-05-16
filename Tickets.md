@@ -102,6 +102,11 @@ That means support flows can depend on:
 3. reply clearly to the user
 4. update status last
 
+If ticket volume starts to feel like a system symptom instead of isolated user questions, cross-check:
+
+- [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+
 ## Related pages
 
 - [Requests and Compliance](Requests-and-Compliance)

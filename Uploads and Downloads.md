@@ -2,6 +2,8 @@
 
 This page covers the main upload and delivery behavior users feel directly.
 
+Use it when you need the cross-section view of what uploaders and downloaders actually experience, rather than a storage-only or status-only view.
+
 ## Upload side
 
 fyuhls supports:
@@ -21,7 +23,7 @@ Downloads can be:
 
 - app-controlled
 - CDN redirected
-- signed-origin object delivery
+- storage- or CDN-led object delivery after Fyuhls approves the request
 - Nginx, Apache, or LiteSpeed handoff
 
 The app decides the actual path based on:
@@ -115,3 +117,4 @@ For most operator changes in this area, you will move between:
 - **Storage Nodes**
 - **Packages**
 - **System Status**
+- **Scaling Guide**

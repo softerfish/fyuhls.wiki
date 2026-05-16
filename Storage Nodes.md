@@ -2,6 +2,12 @@
 
 Storage Nodes control where files live and how fyuhls delivers them.
 
+Use this page together with:
+
+- [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+- [Scaling Guide](Scaling-Guide)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+
 ## Supported patterns
 
 - local filesystem storage
@@ -33,6 +39,7 @@ One important operator distinction:
 - test one real download after changing delivery mode
 - treat path, bucket, and public URL changes as real infrastructure edits
 - migrate in batches, not one huge blind move
+- keep one working node path simple before layering on more advanced delivery choices
 
 ## What the Storage page now helps with
 
@@ -98,3 +105,10 @@ If the node is B2, Wasabi, R2, or generic S3-compatible storage, also verify:
 ## Caution on edit vs migrate
 
 Do not treat an edit to bucket, path, or public URL as a cosmetic change on a live node. If existing files already depend on that location, use the migration workflow instead of silently re-pointing the node.
+
+## Related pages
+
+- [Local Storage](Local-Storage)
+- [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+- [Scaling Guide](Scaling-Guide)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)

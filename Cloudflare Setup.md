@@ -11,6 +11,7 @@ Use this when fyuhls is behind Cloudflare.
 ## Main settings
 
 - enable Cloudflare trust in Config Hub only when the site is actually behind Cloudflare
+- leave it off on installs that are not truly proxied by Cloudflare
 - keep SSL mode sane
 - make sure real-IP restoration is correct
 - sync Cloudflare IP ranges after enabling trust or after infrastructure changes
@@ -37,3 +38,9 @@ Several systems depend on correct client IP restoration:
 - confirm the canonical base URL is set correctly in SEO settings
 - if using rewards fraud, make sure the IP and network signals look sane in the fraud UI
 - if using Nginx completion-aware delivery, also make sure Nginx itself is restoring the real client IP for the completion log path
+
+## Related pages
+
+- [Config Hub Reference](Config-Hub-Reference)
+- [Rewards Fraud](Rewards-Fraud)
+- [Scaling Guide](Scaling-Guide)

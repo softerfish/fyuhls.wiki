@@ -52,6 +52,7 @@ If you are getting the install ready for the first time, use this order:
 
 ### I need to understand the user-facing workspace
 
+- [Users](Users)
 - [File Manager Guide](File-Manager-Guide)
 - [Packages](Packages)
 - [Link Checker](Link-Checker)
@@ -113,6 +114,7 @@ If you are getting the install ready for the first time, use this order:
 
 ### Accounts and protection
 
+- [Users](Users)
 - [Packages](Packages)
 - [Tickets](Tickets)
 - [Email and SMTP](Email-and-SMTP)

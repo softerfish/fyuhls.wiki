@@ -2,6 +2,12 @@
 
 This page is the practical install guide for fyuhls.
 
+Use it together with:
+
+- [Config Hub Reference](Config-Hub-Reference)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Storage Nodes](Storage-Nodes)
+
 ## Base requirements
 
 - Linux hosting
@@ -52,6 +58,7 @@ Example:
 - review upload and download rules
 - review security, proxy, and captcha settings
 - review SEO settings and canonical URL
+- review packages, rewards, and payout settings before public launch
 
 ## Cron heartbeat
 
@@ -85,3 +92,10 @@ Without cron:
 - test one upload, one download, one delete, and one password-reset flow after deployment
 - if using object storage, validate bucket CORS and delivery behavior before public launch
 - if using updater preview/apply, review the preview report before applying changes on a modified install
+
+## Related pages
+
+- [Config Hub Reference](Config-Hub-Reference)
+- [Storage Nodes](Storage-Nodes)
+- [Cron and Heartbeat](Cron-and-Heartbeat)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
