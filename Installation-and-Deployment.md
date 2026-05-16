@@ -101,18 +101,18 @@ Example structure:
 
 ```text
 /home/yourusername/domain.com/fyuhls/
-    public/
-    src/
-    database/
-    config/
-    storage/
-    themes/
-    vendor/
-    README.md
-    composer.json
-    composer.lock
-    LICENSE
-    nginx.conf.example
+				     public/   <-- this is the only folder your visitors should access
+				     src/
+				     database/
+				     config/
+				     storage/
+				     themes/
+				     vendor/
+				     README.md
+				     composer.json
+				     composer.lock
+				     LICENSE
+				     nginx.conf.example
 ```
 
 ### 1C - Upload the full application
