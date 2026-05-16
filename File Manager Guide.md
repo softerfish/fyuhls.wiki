@@ -22,6 +22,7 @@ The file manager now sits inside a cleaner account shell that also links to:
 - Notifications
 - Tickets
 - Trash
+- Promotions when bonus offers are active or visible
 
 That means file issues often overlap with account settings, ticket support, or reward state.
 
@@ -32,6 +33,7 @@ Use the main workspace to:
 - upload files and folders
 - create folders
 - move or copy items
+- generate links
 - switch between grid and list views
 - search and filter content
 - open sharing actions
@@ -98,6 +100,8 @@ Users can narrow by:
 
 The goal is fast recovery of the right file, not browsing the whole account every time.
 
+If a user says "it disappeared," the answer is often filters, folders, trash, or admin removal history rather than real data loss.
+
 ### File list or grid
 
 The actual file library can be read as:
@@ -139,6 +143,7 @@ Users can typically:
 - move files into folders
 - move folders into other folders
 - copy files
+- generate plain, HTML, or BBCode links for sharing
 - send items to Trash
 
 If a user says something vanished, confirm whether they:
@@ -186,6 +191,7 @@ Depending on package permissions and current file state, users may be able to:
 - switch between public and private
 - copy eligible public files into their own account
 - use the public Link Checker workflow
+- use bulk link-generation flows for forum or site posting
 
 If a sharing action does not behave as expected, check:
 
@@ -202,6 +208,12 @@ The file manager can surface:
 - warning states near a limit
 
 If uploads stop working, quota is one of the first things to verify.
+
+For creator-focused installs, file activity in the manager can also overlap with:
+
+- which files are being promoted
+- which files are earning
+- whether a user is looking at a deleted or staff-removed file instead of an active one
 
 ## Common support questions
 
@@ -245,5 +257,6 @@ Check:
 - [Packages](Packages)
 - [Uploads and Downloads](Uploads-and-Downloads)
 - [Link Checker](Link-Checker)
+- [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Tickets](Tickets)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)

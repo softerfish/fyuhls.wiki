@@ -43,6 +43,7 @@ Each item expands into a full working surface with:
 - notes
 - replies where allowed
 - status controls
+- DMCA processing tools where applicable
 
 The page is meant to keep the real work attached to the record instead of scattering it into email threads or off-page notes.
 
@@ -58,6 +59,8 @@ Important behavior:
 - waiting-on-user and staff-reply state is part of the ticket workflow
 
 Use support tickets for account, upload, payout, and file-access issues that need conversation, not just one-way review.
+
+This matters because the Requests inbox is now a shared working queue, not a compliance-only corner of the admin.
 
 For more detail, see [Tickets](Tickets).
 
@@ -87,6 +90,8 @@ Use them to:
 
 If a file is removed through abuse action, the user-side deleted history should show it as an admin removal.
 
+If abuse volume starts rising alongside rewards or remote-upload complaints, cross-check broader platform health before treating every case as isolated bad luck.
+
 ## DMCA notices
 
 DMCA requests now support inline file-removal handling from inside the queue item.
@@ -106,6 +111,8 @@ Recommended flow:
 3. process file removals
 4. leave an internal note if anything was skipped or manually reviewed
 5. update status after the actual removal work is complete
+
+The important operator habit is to keep the legal review, the file action, and the request record attached to the same item instead of splitting them across notes and ad hoc cleanup.
 
 ## Status handling
 
@@ -141,6 +148,7 @@ Those controls live across:
 - [Config Hub Reference](Config-Hub-Reference)
 - [Tickets](Tickets)
 - [Email and SMTP](Email-and-SMTP)
+- [Staff Permissions and Activity](Staff-Permissions-and-Activity)
 
 ## Good operator flow
 
@@ -154,5 +162,6 @@ Those controls live across:
 
 - [Tickets](Tickets)
 - [Config Hub Reference](Config-Hub-Reference)
+- [Staff Permissions and Activity](Staff-Permissions-and-Activity)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)

@@ -2,6 +2,12 @@
 
 Fyuhls separates the public download experience from the actual delivery method used underneath.
 
+Use this page when you need the operator version of the delivery story:
+
+- what the user sees
+- who actually serves the bytes
+- where package, rewards, and proxy rules still keep Fyuhls involved longer
+
 That matters because the page a user sees and the transport path used to deliver the bytes are not always the same thing.
 
 The app can still show the normal download page while deciding whether the final transfer should use:
@@ -23,6 +29,8 @@ Fyuhls decides download behavior based on:
 - delivery method configured on the storage node
 - CDN settings
 - whether rewards or fraud proof requires tighter control
+
+That is why two downloads can look similar to the user while the underlying load on Fyuhls is very different.
 
 ## The download page vs the transfer path
 
@@ -49,9 +57,15 @@ Use it when you want:
 - the safest compatibility path
 - a simpler troubleshooting path
 
+Tradeoff:
+
+- Fyuhls stays involved longer, so this is heavier at scale than letting storage, Nginx, or a CDN do more of the file-transfer work
+
 ### Direct object-storage delivery
 
 Fyuhls can redirect the client toward the storage origin more directly for some public object-storage files.
+
+This is one of the lighter high-scale patterns when the file is truly eligible for it.
 
 ### CDN redirects
 
@@ -62,6 +76,8 @@ This is useful when:
 - you have a clean public CDN hostname
 - you want lower origin pressure
 - you want better geographic delivery
+
+This is one of the clearest places where [Scaling Guide](Scaling-Guide) and this page overlap: CDN redirects are great for busy public traffic, but not every file or rewards policy is a good fit for them.
 
 ### Nginx accelerated delivery
 
@@ -94,6 +110,11 @@ Important settings there include:
 - enable CDN redirects for eligible public object-storage files
 - CDN base URL
 
+Also remember:
+
+- package rules still affect who may download and under what limits
+- security and VPN/proxy settings can block or reshape eligibility before delivery even starts
+
 The same user-facing download family now shares a more consistent rendering path for:
 
 - normal download pages
@@ -115,6 +136,11 @@ Even if delivery is technically available, package settings can still control:
 - concurrent download limits
 
 So a delivery issue is not always a storage issue. Sometimes it is simply a package rule.
+
+And sometimes it is both:
+
+- the storage backend is capable of lighter delivery
+- but package or verification settings still keep Fyuhls in the loop longer
 
 ## Live Downloads and active tracking
 
@@ -147,6 +173,8 @@ They are a poor fit when:
 - the file should stay tightly app-controlled
 - you depend on transport behavior that requires tighter app visibility
 - you need delivery behavior that should remain tightly coupled to rewards verification or fraud review
+
+That does not mean CDN redirects are "bad." It means they are a scaling tool, not a universal default for every protected or monetized workflow.
 
 ## Streaming vs ordinary downloads
 
@@ -198,6 +226,13 @@ Check:
 - use CDN redirects only for clean, trusted public delivery paths
 - verify Nginx completion-log settings if you depend on completion-aware workflows
 - test a real download path after changing storage or delivery settings
+
+## Related pages
+
+- [Uploads and Downloads](Uploads-and-Downloads)
+- [Scaling Guide](Scaling-Guide)
+- [Storage Nodes](Storage-Nodes)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
 
 ## Short version
 

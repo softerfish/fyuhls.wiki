@@ -2,6 +2,8 @@
 
 Fyuhls uses one server cron entry as a heartbeat. That heartbeat wakes the internal task runner, and the task runner decides which jobs are due.
 
+Use this page when you need the operator explanation for why "the site still loads" is not the same thing as "the platform is healthy."
+
 This means you do not create one server cron job for every maintenance task. You run the Fyuhls cron entry every minute, and Fyuhls handles the per-task schedule internally.
 
 ## The one command that matters
@@ -30,6 +32,14 @@ If heartbeat is stale:
 
 - the site can still load
 - but background behavior starts drifting
+
+That drift often shows up first as support weirdness:
+
+- payouts not moving
+- remote uploads stuck
+- email delays
+- stale stats
+- reservation or multipart cleanup lag
 
 ## What cron is responsible for
 
@@ -117,6 +127,12 @@ If those still show `Never` on a live site that should be using them, the usual 
 - the live runner is older than the web code
 - the task is failing before it records success
 
+### Delivery and completion tasks
+
+Completion-aware installs may also depend on Nginx ingestion and related follow-up work.
+
+If download proof, reward proof, or current-delivery diagnostics feel wrong, do not limit your check to storage alone. Cron freshness can be part of the problem.
+
 ## Why a task can show Never
 
 Common reasons:
@@ -162,6 +178,12 @@ Use this order:
 6. use **Trigger All Tasks Now** only as a test
 7. check **System Status** and recent errors if tasks still do not move
 
+If the problem is very specific, also cross-check:
+
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Rewards Fraud](Rewards-Fraud)
+- [Uploads and Downloads](Uploads-and-Downloads)
+
 ## Best practices
 
 - always run the Fyuhls cron entry every minute
@@ -169,6 +191,13 @@ Use this order:
 - re-check the cron path after moving or cloning the app
 - treat `Never` on expected tasks as a real signal
 - check cron first whenever many unrelated background features feel stale
+
+## Related pages
+
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Uploads and Downloads](Uploads-and-Downloads)
+- [Rewards Fraud](Rewards-Fraud)
+- [Config Hub Reference](Config-Hub-Reference)
 
 ## Short version
 
