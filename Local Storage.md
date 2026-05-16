@@ -2,6 +2,8 @@
 
 Use local storage when files should live directly on the same server or filesystem path the app controls.
 
+Use this when you want the simplest storage model first, or when your delivery strategy depends on the web server having direct filesystem access to the files.
+
 ## Good fit
 
 - single-server installs
@@ -17,6 +19,8 @@ Use local storage when files should live directly on the same server or filesyst
 4. Choose the delivery method.
 5. Test the node.
 6. Upload and download a real file.
+
+If you plan to use Nginx, Apache, or LiteSpeed handoff, test that handoff path separately from the basic connection check.
 
 ## Important habits
 
@@ -40,9 +44,11 @@ That means:
 - verify the app can write to its private multipart temp area too
 - upload one file larger than a single chunk
 - then download that file through the live site
+- if using accelerated delivery, verify the web server can read the final stored file path too
 
 ## Best with
 
 - [Nginx Setup](Nginx-Setup)
 - [Uploads and Downloads](Uploads-and-Downloads)
 - [Storage Nodes](Storage-Nodes)
+- [Scaling Guide](Scaling-Guide)

@@ -2,6 +2,12 @@
 
 Use this page when fyuhls will store files on Wasabi.
 
+Use it together with:
+
+- [Storage Nodes](Storage-Nodes)
+- [Uploads and Downloads](Uploads-and-Downloads)
+- [Public API](Public-API)
+
 ## What to prepare
 
 - Wasabi bucket
@@ -19,12 +25,15 @@ Use this page when fyuhls will store files on Wasabi.
 5. Confirm the bucket resolves and the public URL strategy matches your intended delivery flow.
 6. Apply Fyuhls CORS if needed.
 
+If your install will use browser multipart uploads, validate CORS before sending real users to the node.
+
 ## Important habits
 
 - verify the correct region endpoint before blaming auth failures
 - preserve non-Fyuhls bucket rules when adjusting CORS
 - test a real upload and download after the connection test passes
 - if using direct browser uploads, validate the browser path too, not just the server-side connection
+- check one multipart upload larger than a single part so resume and ETag behavior are exercised too
 
 ## Why this matters
 
@@ -40,3 +49,4 @@ Wasabi issues often look like generic upload, signature, or browser CORS problem
 - [Storage Nodes](Storage-Nodes)
 - [Uploads and Downloads](Uploads-and-Downloads)
 - [Public API](Public-API)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
