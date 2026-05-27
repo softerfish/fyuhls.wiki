@@ -20,7 +20,7 @@ Use it when you need:
 If you are getting the install ready for the first time, use this order:
 
 1. [Installation and Deployment](Installation-and-Deployment)
-2. [Config Hub Reference](Config-Hub-Reference)
+2. [Config Hub Guide](Config-Hub-Guide)
 3. [Storage Nodes](Storage-Nodes)
 4. [Uploads and Downloads](Uploads-and-Downloads)
 5. [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
@@ -33,6 +33,7 @@ If you are getting the install ready for the first time, use this order:
 ### I am launching a new site
 
 - [Installation and Deployment](Installation-and-Deployment)
+- [Config Hub Guide](Config-Hub-Guide)
 - [Config Hub Reference](Config-Hub-Reference)
 - [Email and SMTP](Email-and-SMTP)
 - [Cloudflare Setup](Cloudflare-Setup)
@@ -57,6 +58,7 @@ If you are getting the install ready for the first time, use this order:
 - [Users](Users)
 - [File Manager Guide](File-Manager-Guide)
 - [Packages](Packages)
+- [Subscriptions](Subscriptions)
 - [Link Checker](Link-Checker)
 - [Tickets](Tickets)
 - [Bonus Offers](Bonus-Offers)
@@ -68,6 +70,8 @@ If you are getting the install ready for the first time, use this order:
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Coupons](Coupons)
+- [Subscriptions](Subscriptions)
+- [Manual Subscription and Offline Premium Grants](Manual-Subscription-and-Offline-Premium-Grants)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Requests and Compliance](Requests-and-Compliance)
 
@@ -75,8 +79,12 @@ If you are getting the install ready for the first time, use this order:
 
 - [Admin Dashboard Guide](Admin-Dashboard-Guide)
 - [Scaling Guide](Scaling-Guide)
+- [Application Logs](Application-Logs)
 - [Cron and Heartbeat](Cron-and-Heartbeat)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Live Downloads](Live-Downloads)
+- [Server Monitoring](Server-Monitoring)
+- [Security Operations](Security-Operations)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
 - [Investigations](Investigations)
@@ -84,6 +92,7 @@ If you are getting the install ready for the first time, use this order:
 ### I need developer or customization docs
 
 - [Public API](Public-API)
+- [Plugins](Plugins)
 - [Plugin Development](Plugin-Development)
 - [Theme Overrides and Branding](Theme-Overrides-and-Branding)
 - [Site Content Editor](Site-Content-Editor)
@@ -93,11 +102,14 @@ If you are getting the install ready for the first time, use this order:
 ### Core setup
 
 - [Installation and Deployment](Installation-and-Deployment)
+- [Config Hub Guide](Config-Hub-Guide)
 - [Config Hub Reference](Config-Hub-Reference)
 - [Site Content Editor](Site-Content-Editor)
 - [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [Application Logs](Application-Logs)
 - [Scaling Guide](Scaling-Guide)
 - [Cron and Heartbeat](Cron-and-Heartbeat)
+- [Security Operations](Security-Operations)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
@@ -114,6 +126,8 @@ If you are getting the install ready for the first time, use this order:
 - [Nginx Setup](Nginx-Setup)
 - [Uploads and Downloads](Uploads-and-Downloads)
 - [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+- [Live Downloads](Live-Downloads)
+- [Server Monitoring](Server-Monitoring)
 - [File Manager Guide](File-Manager-Guide)
 - [Link Checker](Link-Checker)
 
@@ -121,11 +135,14 @@ If you are getting the install ready for the first time, use this order:
 
 - [Users](Users)
 - [Packages](Packages)
+- [Subscriptions](Subscriptions)
+- [Manual Subscription and Offline Premium Grants](Manual-Subscription-and-Offline-Premium-Grants)
 - [Tickets](Tickets)
 - [Email and SMTP](Email-and-SMTP)
 - [Cloudflare Setup](Cloudflare-Setup)
 - [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
 - [ProxyCheck Setup](ProxyCheck-Setup)
+- [Security Operations](Security-Operations)
 - [Two-Factor Auth](Two-Factor-Auth)
 - [Demo Mode and Demo Admin](Demo-Mode-and-Demo-Admin)
 
@@ -136,6 +153,8 @@ If you are getting the install ready for the first time, use this order:
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Coupons](Coupons)
+- [Subscriptions](Subscriptions)
+- [Manual Subscription and Offline Premium Grants](Manual-Subscription-and-Offline-Premium-Grants)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Stripe Checkout Setup](Stripe-Checkout-Setup)
 - [Stripe Test Mode Setup](Stripe-Test-Mode-Setup)
@@ -146,6 +165,7 @@ If you are getting the install ready for the first time, use this order:
 ### Integrations and extensions
 
 - [Public API](Public-API)
+- [Plugins](Plugins)
 - [Plugin Development](Plugin-Development)
 - [Theme Overrides and Branding](Theme-Overrides-and-Branding)
 

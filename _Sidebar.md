@@ -5,11 +5,14 @@
 ### Core setup
 
 - [Installation and Deployment](Installation-and-Deployment)
+- [Config Hub Guide](Config-Hub-Guide)
 - [Config Hub Reference](Config-Hub-Reference)
 - [Site Content Editor](Site-Content-Editor)
 - [Admin Dashboard Guide](Admin-Dashboard-Guide)
+- [Application Logs](Application-Logs)
 - [Scaling Guide](Scaling-Guide)
 - [Cron and Heartbeat](Cron-and-Heartbeat)
+- [Security Operations](Security-Operations)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
@@ -26,6 +29,8 @@
 - [Nginx Setup](Nginx-Setup)
 - [Uploads and Downloads](Uploads-and-Downloads)
 - [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+- [Live Downloads](Live-Downloads)
+- [Server Monitoring](Server-Monitoring)
 - [File Manager Guide](File-Manager-Guide)
 - [Link Checker](Link-Checker)
 
@@ -33,11 +38,14 @@
 
 - [Users](Users)
 - [Packages](Packages)
+- [Subscriptions](Subscriptions)
+- [Manual Subscription and Offline Premium Grants](Manual-Subscription-and-Offline-Premium-Grants)
 - [Tickets](Tickets)
 - [Email and SMTP](Email-and-SMTP)
 - [Cloudflare Setup](Cloudflare-Setup)
 - [Cloudflare Turnstile Setup](Cloudflare-Turnstile-Setup)
 - [ProxyCheck Setup](ProxyCheck-Setup)
+- [Security Operations](Security-Operations)
 - [Two-Factor Auth](Two-Factor-Auth)
 - [Demo Mode and Demo Admin](Demo-Mode-and-Demo-Admin)
 
@@ -48,6 +56,8 @@
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
 - [Coupons](Coupons)
+- [Subscriptions](Subscriptions)
+- [Manual Subscription and Offline Premium Grants](Manual-Subscription-and-Offline-Premium-Grants)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Stripe Checkout Setup](Stripe-Checkout-Setup)
 - [Stripe Test Mode Setup](Stripe-Test-Mode-Setup)
@@ -58,5 +68,6 @@
 ### Integrations and extensions
 
 - [Public API](Public-API)
+- [Plugins](Plugins)
 - [Plugin Development](Plugin-Development)
 - [Theme Overrides and Branding](Theme-Overrides-and-Branding)
