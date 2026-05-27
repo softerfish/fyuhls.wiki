@@ -13,6 +13,7 @@
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
+- [Investigations](Investigations)
 
 ### Storage and delivery
 
@@ -46,6 +47,7 @@
 - [Bonus Offers](Bonus-Offers)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
+- [Coupons](Coupons)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Stripe Checkout Setup](Stripe-Checkout-Setup)
 - [Stripe Test Mode Setup](Stripe-Test-Mode-Setup)

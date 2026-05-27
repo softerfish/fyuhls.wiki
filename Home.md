@@ -9,7 +9,9 @@ Use it when you need:
 - storage and delivery setup notes
 - creator rewards and payout operations
 - promotions and bonus-offer operations
+- coupon campaign setup
 - staff permissions and activity review
+- investigations and deep-review workflows
 - scaling and delivery tradeoff guidance
 - API and extension references
 
@@ -65,6 +67,7 @@ If you are getting the install ready for the first time, use this order:
 - [Bonus Offers](Bonus-Offers)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
+- [Coupons](Coupons)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Requests and Compliance](Requests-and-Compliance)
 
@@ -76,6 +79,7 @@ If you are getting the install ready for the first time, use this order:
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
+- [Investigations](Investigations)
 
 ### I need developer or customization docs
 
@@ -97,6 +101,7 @@ If you are getting the install ready for the first time, use this order:
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
+- [Investigations](Investigations)
 
 ### Storage and delivery
 
@@ -130,6 +135,7 @@ If you are getting the install ready for the first time, use this order:
 - [Bonus Offers](Bonus-Offers)
 - [Rewards and Withdrawals](Rewards-and-Withdrawals)
 - [Rewards Fraud](Rewards-Fraud)
+- [Coupons](Coupons)
 - [Stripe and PayPal Payments](Stripe-and-PayPal-Payments)
 - [Stripe Checkout Setup](Stripe-Checkout-Setup)
 - [Stripe Test Mode Setup](Stripe-Test-Mode-Setup)

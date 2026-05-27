@@ -18,6 +18,7 @@ Use Requests when you need to:
 - review an abuse complaint
 - process a DMCA notice
 - leave staff notes on a queue item
+- assign or hide sensitive ticket work where your role permits it
 - change queue status after real review work
 
 ## Main queue views
@@ -30,6 +31,7 @@ The exact filters can change as the page evolves, but the core mental model is:
 - status filters
 - text search
 - stale or aging review signals
+- hidden or assignment-aware views for sensitive ticket workflows
 
 Use type first, then status, then search if you are narrowing a large queue.
 
@@ -57,6 +59,7 @@ Important behavior:
 - staff handle replies and internal notes here
 - internal notes stay hidden from the user side
 - waiting-on-user and staff-reply state is part of the ticket workflow
+- hidden-ticket visibility and reassignment are supposed to stay permission-aware
 
 Use support tickets for account, upload, payout, and file-access issues that need conversation, not just one-way review.
 
@@ -91,6 +94,8 @@ Use them to:
 If a file is removed through abuse action, the user-side deleted history should show it as an admin removal.
 
 If abuse volume starts rising alongside rewards or remote-upload complaints, cross-check broader platform health before treating every case as isolated bad luck.
+
+When one abuse case looks like part of a larger pattern, jump into the deeper investigation pages instead of treating the queue row as the whole story.
 
 ## DMCA notices
 
@@ -149,6 +154,7 @@ Those controls live across:
 - [Tickets](Tickets)
 - [Email and SMTP](Email-and-SMTP)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
+- [Investigations](Investigations)
 
 ## Good operator flow
 
@@ -163,5 +169,6 @@ Those controls live across:
 - [Tickets](Tickets)
 - [Config Hub Reference](Config-Hub-Reference)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
+- [Investigations](Investigations)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)

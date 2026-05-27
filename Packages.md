@@ -24,6 +24,7 @@ Typical package settings include:
 - monetization permissions
 - ads or premium upgrade visibility
 - checkout availability
+- billing options
 - accepted file-type rules
 
 ## Why packages matter so much
@@ -105,6 +106,24 @@ That means a user may be limited by:
 
 Treat package limits and site-wide upload rules as a combined system.
 
+## Billing and coupon impact
+
+Packages now interact more directly with premium billing.
+
+That means a package can affect:
+
+- whether it appears as a paid checkout option
+- which billing terms exist for that plan
+- whether a coupon can target that package
+- whether existing transactions or subscriptions still depend on it
+
+If a package cannot be deleted cleanly, check for:
+
+- assigned users
+- active subscriptions
+- historical transactions
+- coupon targeting
+
 ## VPN and proxy behavior
 
 Packages do not replace the site-wide VPN or proxy controls.
@@ -135,6 +154,17 @@ When changing a package:
 3. test with a real account on that package
 4. verify uploads, downloads, and rewards behavior together
 
+## Protected system packages
+
+Not every package should be treated like a disposable marketing plan.
+
+Important operating note:
+
+- guest and admin packages are protected system plans
+- they should be edited more carefully than ordinary free or paid plans
+
+The point is to avoid breaking baseline access assumptions for the whole install.
+
 ## Assigned-user caution
 
 Be careful when editing a package that already has active users assigned.
@@ -156,3 +186,4 @@ If you are making a risky change, test on a non-critical package first.
 - [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
 - [Creator Rewards](Creator-Rewards)
 - [Bonus Offers](Bonus-Offers)
+- [Coupons](Coupons)
