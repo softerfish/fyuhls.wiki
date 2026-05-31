@@ -1,6 +1,24 @@
 ## Pages
 
 - [Home](Home)
+- [Find the Right Page](Find-the-Right-Page)
+
+## Start here
+
+- [Installation and Deployment](Installation-and-Deployment)
+- [Config Hub Guide](Config-Hub-Guide)
+- [Config Hub Reference](Config-Hub-Reference)
+- [Storage Nodes](Storage-Nodes)
+- [System Status and Diagnostics](System-Status-and-Diagnostics)
+
+## Fast paths
+
+- [Find the Right Page](Find-the-Right-Page)
+- [Requests and Compliance](Requests-and-Compliance)
+- [Rewards and Withdrawals](Rewards-and-Withdrawals)
+- [Uploads and Downloads](Uploads-and-Downloads)
+- [Downloads, CDN, and Delivery Methods](Downloads,-CDN,-and-Delivery-Methods)
+- [Public API](Public-API)
 
 ### Core setup
 
