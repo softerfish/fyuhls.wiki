@@ -62,6 +62,8 @@ Use it to review:
 - whether the update package was fetched cleanly
 - whether the current install can safely proceed with the updater
 
+If the page shows **Update check failed** or **Latest release: Unavailable**, see [Updater GitHub Release Check Troubleshooting](Updater-GitHub-Release-Check-Troubleshooting).
+
 If an update is available, that notice also surfaces in the admin navigation under **Infrastructure** and points you back here.
 
 ## App Health

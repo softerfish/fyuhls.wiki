@@ -10,6 +10,7 @@
 - [Config Hub Reference](Config-Hub-Reference)
 - [Storage Nodes](Storage-Nodes)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Updater GitHub Release Check Troubleshooting](Updater-GitHub-Release-Check-Troubleshooting)
 
 ## Fast paths
 
@@ -32,6 +33,7 @@
 - [Cron and Heartbeat](Cron-and-Heartbeat)
 - [Security Operations](Security-Operations)
 - [System Status and Diagnostics](System-Status-and-Diagnostics)
+- [Updater GitHub Release Check Troubleshooting](Updater-GitHub-Release-Check-Troubleshooting)
 - [Support Center and Support Bundles](Support-Center-and-Support-Bundles)
 - [Staff Permissions and Activity](Staff-Permissions-and-Activity)
 - [Investigations](Investigations)
